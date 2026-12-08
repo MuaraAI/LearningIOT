@@ -11,7 +11,7 @@
         },
         {
           "line": 8,
-          "meaning": "Kirim HIGH ke D2: listrik lewat Resistor 220 Ohm lalu menyalakan LED 1."
+          "meaning": "Kirim HIGH ke D2: listrik menyalakan LED 1 yang tertancap di Breadboard."
         },
         {
           "line": 11,
@@ -30,23 +30,15 @@
           "y": 120
         },
         {
-          "color": "standard",
-          "id": "res1",
-          "kind": "resistor",
-          "label": "Resistor 220",
-          "x": 330,
-          "y": 180
-        },
-        {
           "color": "red",
           "id": "led1",
           "kind": "led",
           "label": "LED 1",
-          "x": 400,
+          "x": 316,
           "y": 120
         }
       ],
-      "summary": "Sambungkan pin D2 ke Resistor 220 Ohm dan LED yang tertancap di Breadboard lalu pulang lewat rel biru (-) ke GND.",
+      "summary": "Sambungkan pin D2 ke LED yang tertancap di Breadboard lalu pulang lewat rel biru (-) ke GND.",
       "title": "1. Lampu Kedip",
       "wires": [
         {
@@ -56,7 +48,7 @@
         },
         {
           "color": "ground",
-          "from_pin": "bb1:e15",
+          "from_pin": "bb1:e8",
           "to_pin": "bb1:bn12"
         },
         {
@@ -89,28 +81,12 @@
       "level": "Dasar",
       "parts": [
         {
-          "color": "standard",
-          "id": "res1",
-          "kind": "resistor",
-          "label": "Resistor 1",
-          "x": 280,
-          "y": 292
-        },
-        {
           "color": "red",
           "id": "led1",
           "kind": "led",
           "label": "LED Merah",
           "x": 435,
           "y": 210
-        },
-        {
-          "color": "standard",
-          "id": "res2",
-          "kind": "resistor",
-          "label": "Resistor 2",
-          "x": 280,
-          "y": 132
         },
         {
           "color": "amber",
@@ -121,17 +97,12 @@
           "y": 52
         }
       ],
-      "summary": "Dua LED dipasang ke pin D2 dan D4 dengan resistor masing-masing, berkedip bergantian.",
+      "summary": "Dua LED dipasang langsung ke pin D2 dan D4, berkedip bergantian.",
       "title": "2. Dua LED Bergantian",
       "wires": [
         {
           "color": "signal",
           "from_pin": "esp:D2",
-          "to_pin": "res1:1"
-        },
-        {
-          "color": "signal",
-          "from_pin": "res1:2",
           "to_pin": "led1:A"
         },
         {
@@ -142,11 +113,6 @@
         {
           "color": "signal",
           "from_pin": "esp:D4",
-          "to_pin": "res2:1"
-        },
-        {
-          "color": "signal",
-          "from_pin": "res2:2",
           "to_pin": "led2:A"
         },
         {
@@ -183,14 +149,6 @@
           "y": 255
         },
         {
-          "color": "standard",
-          "id": "res1",
-          "kind": "resistor",
-          "label": "Resistor 220",
-          "x": 355,
-          "y": 120
-        },
-        {
           "color": "red",
           "id": "led1",
           "kind": "led",
@@ -215,11 +173,6 @@
         {
           "color": "signal",
           "from_pin": "esp:D2",
-          "to_pin": "res1:1"
-        },
-        {
-          "color": "signal",
-          "from_pin": "res1:2",
           "to_pin": "led1:A"
         },
         {
@@ -264,14 +217,6 @@
           "y": 215
         },
         {
-          "color": "standard",
-          "id": "res1",
-          "kind": "resistor",
-          "label": "Resistor 220",
-          "x": 355,
-          "y": 105
-        },
-        {
           "color": "red",
           "id": "led1",
           "kind": "led",
@@ -306,11 +251,6 @@
         {
           "color": "signal",
           "from_pin": "esp:D2",
-          "to_pin": "res1:1"
-        },
-        {
-          "color": "signal",
-          "from_pin": "res1:2",
           "to_pin": "led1:A"
         },
         {
@@ -347,14 +287,6 @@
           "y": 240
         },
         {
-          "color": "standard",
-          "id": "res1",
-          "kind": "resistor",
-          "label": "Resistor 220",
-          "x": 355,
-          "y": 110
-        },
-        {
           "color": "red",
           "id": "led1",
           "kind": "led",
@@ -379,11 +311,6 @@
         {
           "color": "signal",
           "from_pin": "esp:D2",
-          "to_pin": "res1:1"
-        },
-        {
-          "color": "signal",
-          "from_pin": "res1:2",
           "to_pin": "led1:A"
         },
         {
@@ -522,14 +449,6 @@
       "goal": "Tekan Jalankan lalu amati urutan merah, kuning, hijau di kanvas dan Serial Monitor.",
       "parts": [
         {
-          "id": "res1",
-          "kind": "resistor",
-          "label": "Resistor 220",
-          "x": 300,
-          "y": 110,
-          "color": "standard"
-        },
-        {
           "id": "led1",
           "kind": "led",
           "label": "LED Merah",
@@ -538,28 +457,12 @@
           "color": "red"
         },
         {
-          "id": "res2",
-          "kind": "resistor",
-          "label": "Resistor 220",
-          "x": 300,
-          "y": 210,
-          "color": "standard"
-        },
-        {
           "id": "led2",
           "kind": "led",
           "label": "LED Kuning",
           "x": 420,
           "y": 200,
           "color": "amber"
-        },
-        {
-          "id": "res3",
-          "kind": "resistor",
-          "label": "Resistor 220",
-          "x": 300,
-          "y": 310,
-          "color": "standard"
         },
         {
           "id": "led3",
@@ -572,14 +475,9 @@
       ],
       "wires": [
         {
+          "color": "signal",
           "from_pin": "esp:D2",
-          "to_pin": "res1:1",
-          "color": "signal"
-        },
-        {
-          "from_pin": "res1:2",
-          "to_pin": "led1:A",
-          "color": "signal"
+          "to_pin": "led1:A"
         },
         {
           "from_pin": "led1:C",
@@ -587,14 +485,9 @@
           "color": "ground"
         },
         {
+          "color": "signal",
           "from_pin": "esp:D4",
-          "to_pin": "res2:1",
-          "color": "signal"
-        },
-        {
-          "from_pin": "res2:2",
-          "to_pin": "led2:A",
-          "color": "signal"
+          "to_pin": "led2:A"
         },
         {
           "from_pin": "led2:C",
@@ -602,14 +495,9 @@
           "color": "ground"
         },
         {
+          "color": "signal",
           "from_pin": "esp:D5",
-          "to_pin": "res3:1",
-          "color": "signal"
-        },
-        {
-          "from_pin": "res3:2",
-          "to_pin": "led3:A",
-          "color": "signal"
+          "to_pin": "led3:A"
         },
         {
           "from_pin": "led3:C",
@@ -730,14 +618,6 @@
           "color": "standard"
         },
         {
-          "id": "res1",
-          "kind": "resistor",
-          "label": "Resistor 220",
-          "x": 300,
-          "y": 250,
-          "color": "standard"
-        },
-        {
           "id": "led1",
           "kind": "led",
           "label": "LED 1",
@@ -763,14 +643,9 @@
           "color": "input"
         },
         {
+          "color": "signal",
           "from_pin": "esp:D2",
-          "to_pin": "res1:1",
-          "color": "signal"
-        },
-        {
-          "from_pin": "res1:2",
-          "to_pin": "led1:A",
-          "color": "signal"
+          "to_pin": "led1:A"
         },
         {
           "from_pin": "led1:C",
@@ -808,14 +683,6 @@
           "color": "standard"
         },
         {
-          "id": "res1",
-          "kind": "resistor",
-          "label": "Resistor 220",
-          "x": 300,
-          "y": 250,
-          "color": "standard"
-        },
-        {
           "id": "led1",
           "kind": "led",
           "label": "LED Taman",
@@ -836,14 +703,9 @@
           "color": "input"
         },
         {
+          "color": "signal",
           "from_pin": "esp:D2",
-          "to_pin": "res1:1",
-          "color": "signal"
-        },
-        {
-          "from_pin": "res1:2",
-          "to_pin": "led1:A",
-          "color": "signal"
+          "to_pin": "led1:A"
         },
         {
           "from_pin": "led1:C",

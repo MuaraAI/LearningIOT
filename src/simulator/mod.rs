@@ -2,7 +2,7 @@
 mod circuit;
 use circuit::{Circuit, gpio};
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap};
 
 type Pins = BTreeMap<String, bool>;
 #[derive(Deserialize)]
@@ -162,7 +162,7 @@ pub fn simulate(req: &SimRequest) -> SimResult<'_> {
     let mut circuit = Circuit::new(req);
     result.warnings.append(&mut circuit.warnings);
     let (mut phase, mut branch, mut passed) = ("global", None, true);
-    let (mut vars, mut tones, mut warned) = (HashMap::new(), Pins::new(), HashSet::new());
+    let (mut vars, mut tones) = (HashMap::new(), Pins::new());
     let (mut freq, mut angle, mut oled) = (1000, 0, "Siap");
     let mut wifi_on = false;
 
@@ -183,7 +183,6 @@ pub fn simulate(req: &SimRequest) -> SimResult<'_> {
         }
         let mut serial = String::new();
         let mut stop_tone = false;
-        let mut digital_write = false;
         let args = |name| between(line, name, ")").split(',');
         let variable = |fallback: &str| {
             line.split_once('=')
@@ -368,7 +367,6 @@ pub fn simulate(req: &SimRequest) -> SimResult<'_> {
                     },
                 );
                 result.final_pins.insert(pin.clone(), on);
-                digital_write = true;
                 (
                     format!(
                         "Pin D{pin} = {}.",
@@ -425,18 +423,6 @@ pub fn simulate(req: &SimRequest) -> SimResult<'_> {
         }
         if line.contains("oledPrint(") && explanation.starts_with("Layar OLED") {
             ma = led_ma + 15;
-        }
-        if digital_write {
-            for led in &leds {
-                if !led.contains(':') && !circuit.has_resistor(led) {
-                    ma += 73;
-                    if warned.insert(led.clone()) {
-                        result.warnings.push(format!(
-                            "Peringatan pada {led}: menyala tanpa Resistor 220 Ohm (85 mA)."
-                        ));
-                    }
-                }
-            }
         }
         result.steps.push(Step {
             step_index: result.steps.len() + 1,

@@ -124,31 +124,31 @@
       "animation_type": "circuit-lab",
       "callouts": [
         {
-          "detail": "Sumber tegangan saat kode menjalankan digitalWrite(2, HIGH).",
-          "label": "Pin D2 (+3.3V)"
+          "label": "Pin D2 (+3.3V)",
+          "detail": "Sumber tegangan saat kode menjalankan digitalWrite(2, HIGH)."
         },
         {
-          "detail": "Penahan arus agar listrik yang masuk ke LED tidak berlebihan.",
-          "label": "Resistor 220 Ohm"
+          "label": "LED 5mm",
+          "detail": "Kaki panjang (+) ke jalur D2, kaki pendek (-) ke jalur GND. HIGH menyala, LOW padam."
         },
         {
-          "detail": "Jalur pulang listrik. Tanpa tersambung ke GND, arus berhenti dan LED padam.",
-          "label": "GND (-)"
+          "label": "GND (-)",
+          "detail": "Jalur pulang listrik. Tanpa tersambung ke GND, arus berhenti dan LED padam."
         }
       ],
       "chapter": "Langkah 5 / 6 · Rangkaian Dasar",
       "id": "rangkaian-pertama",
-      "image_alt": "LED 5mm dan Resistor 220 Ohm",
+      "image_alt": "LED 5mm dan kabel jumper",
       "image_primary": "/assets/components/led.svg",
       "image_primary_ai": "/assets/components-ai/led.svg",
       "image_primary_name": "LED 5mm",
-      "image_secondary": "/assets/components/resistor.svg",
-      "image_secondary_ai": "/assets/components-ai/resistor.svg",
-      "image_secondary_name": "Resistor 220 Ohm",
+      "image_secondary": "/assets/components/jumper.svg",
+      "image_secondary_ai": "/assets/components-ai/jumper.svg",
+      "image_secondary_name": "Kabel Jumper",
       "number": 5,
-      "subtitle": "Listrik mengalir melingkar dari Pin D2 (+), melewati Resistor pengaman, menyalakan LED, lalu pulang ke GND (-).",
-      "takeaway": "Selalu pasang Resistor 220 Ohm seri dengan LED agar arus aman (~14 mA) dan lampu tidak putus.",
-      "title": "Praktik Sirkuit Pertama: LED + Resistor"
+      "subtitle": "Listrik mengalir melingkar dari Pin D2 (+), menyalakan LED, lalu pulang ke GND (-).",
+      "takeaway": "Sambungkan kaki + LED ke pin GPIO dan kaki - ke GND: HIGH menyala, LOW padam. Resistor tetap ada di rak kit untuk latihan pengaman arus.",
+      "title": "Praktik Sirkuit Pertama: LED Langsung"
     },
     {
       "animation_type": "practice-hub",

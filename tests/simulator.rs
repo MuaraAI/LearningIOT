@@ -44,12 +44,12 @@ fn an_unwired_cathode_keeps_the_led_dark_and_warns() {
 }
 
 #[test]
-fn a_led_without_a_resistor_lights_and_warns_about_current() {
+fn a_led_without_a_resistor_lights_cleanly() {
     let result = run(json!({"board":"ESP32","code":led_sketch(),
         "parts":[{"id":"led1","kind":"led","label":"LED 1","value":0}],
         "wires":[{"from_pin":"esp:D2","to_pin":"led1:A"},{"from_pin":"led1:C","to_pin":"esp:GND2"}]}));
     assert_eq!(result["final_leds"], json!(["led1"]));
-    assert!(!result["warnings"].as_array().unwrap().is_empty());
+    assert!(result["warnings"].as_array().unwrap().is_empty());
 }
 
 #[test]

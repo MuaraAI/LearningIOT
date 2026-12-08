@@ -265,6 +265,7 @@ impl<'a> Circuit<'a> {
         }
         (leds, buzzers, relays)
     }
+    #[allow(dead_code)]
     pub fn has_resistor(&self, id: &str) -> bool {
         self.outputs.iter().any(|o| o.id == id && o.resistor)
     }
