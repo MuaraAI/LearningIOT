@@ -1,0 +1,2018 @@
+[
+  {
+    "id": "blink",
+    "request": {
+      "board": "ESP32",
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(2, OUTPUT);\n  Serial.println(\"ESP32 siap menyalakan LED!\");\n}\n\nvoid loop() {\n  digitalWrite(2, HIGH);\n  Serial.println(\"LED 1 MENYALA\");\n  delay(800);\n  digitalWrite(2, LOW);\n  Serial.println(\"LED 1 PADAM\");\n  delay(800);\n}",
+      "parts": [
+        {
+          "color": "standard",
+          "id": "bb1",
+          "kind": "breadboard",
+          "label": "Breadboard",
+          "x": 248,
+          "y": 120,
+          "value": 0
+        },
+        {
+          "color": "standard",
+          "id": "res1",
+          "kind": "resistor",
+          "label": "Resistor 220",
+          "x": 330,
+          "y": 180,
+          "value": 220
+        },
+        {
+          "color": "red",
+          "id": "led1",
+          "kind": "led",
+          "label": "LED 1",
+          "x": 400,
+          "y": 120,
+          "value": 0
+        }
+      ],
+      "wires": [
+        {
+          "color": "signal",
+          "from_pin": "esp:D2",
+          "to_pin": "bb1:e6"
+        },
+        {
+          "color": "ground",
+          "from_pin": "bb1:e15",
+          "to_pin": "bb1:bn12"
+        },
+        {
+          "color": "ground",
+          "from_pin": "bb1:bn1",
+          "to_pin": "esp:GND3"
+        }
+      ],
+      "button_pressed": {},
+      "distance_cm": 15,
+      "temp_c": 33,
+      "humidity_pct": 62,
+      "pot_value": 512,
+      "pir_motion": true,
+      "light_pct": 60
+    },
+    "expected": {
+      "error": "",
+      "final_buzzers": [],
+      "final_leds": [],
+      "final_oled_text": "Siap",
+      "final_pins": {
+        "2": false
+      },
+      "final_relays": [],
+      "final_servo_angle": 0,
+      "ok": true,
+      "steps": [
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 200,
+          "explanation": "Membuka jalur Serial Monitor.",
+          "line_number": 2,
+          "line_text": "Serial.begin(115200);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 1
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 220,
+          "explanation": "Pin D2 diatur sebagai OUTPUT.",
+          "line_number": 3,
+          "line_text": "pinMode(2, OUTPUT);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 2
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 240,
+          "explanation": "Mencetak pesan ke Serial Monitor.",
+          "line_number": 4,
+          "line_text": "Serial.println(\"ESP32 siap menyalakan LED!\");",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "ESP32 siap menyalakan LED!",
+          "servo_angle": 0,
+          "step_index": 3
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 360,
+          "explanation": "Pin D2 = HIGH (3.3V).",
+          "line_number": 8,
+          "line_text": "digitalWrite(2, HIGH);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": true
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 4
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 240,
+          "explanation": "Mencetak pesan ke Serial Monitor.",
+          "line_number": 9,
+          "line_text": "Serial.println(\"LED 1 MENYALA\");",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": true
+          },
+          "serial_line": "LED 1 MENYALA",
+          "servo_angle": 0,
+          "step_index": 5
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 800,
+          "explanation": "Menunggu 800 ms.",
+          "line_number": 10,
+          "line_text": "delay(800);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": true
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 6
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 360,
+          "explanation": "Pin D2 = LOW (0V).",
+          "line_number": 11,
+          "line_text": "digitalWrite(2, LOW);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": false
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 7
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 240,
+          "explanation": "Mencetak pesan ke Serial Monitor.",
+          "line_number": 12,
+          "line_text": "Serial.println(\"LED 1 PADAM\");",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": false
+          },
+          "serial_line": "LED 1 PADAM",
+          "servo_angle": 0,
+          "step_index": 8
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 800,
+          "explanation": "Menunggu 800 ms.",
+          "line_number": 13,
+          "line_text": "delay(800);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": false
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 9
+        }
+      ],
+      "total_duration_ms": 1600,
+      "warnings": [
+        "LED 1 (led1) kaki Anoda (+) belum tersambung ke pin GPIO atau Resistor.",
+        "LED 1 (led1) kaki Katoda (-) belum tersambung ke pin GND."
+      ]
+    }
+  },
+  {
+    "id": "multi-led",
+    "request": {
+      "board": "ESP32",
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(2, OUTPUT);\n  pinMode(4, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(2, HIGH);\n  digitalWrite(4, LOW);\n  Serial.println(\"LED Merah NYALA, LED Kuning PADAM\");\n  delay(700);\n  digitalWrite(2, LOW);\n  digitalWrite(4, HIGH);\n  Serial.println(\"LED Merah PADAM, LED Kuning NYALA\");\n  delay(700);\n}",
+      "parts": [
+        {
+          "color": "standard",
+          "id": "res1",
+          "kind": "resistor",
+          "label": "Resistor 1",
+          "x": 280,
+          "y": 292,
+          "value": 220
+        },
+        {
+          "color": "red",
+          "id": "led1",
+          "kind": "led",
+          "label": "LED Merah",
+          "x": 435,
+          "y": 210,
+          "value": 0
+        },
+        {
+          "color": "standard",
+          "id": "res2",
+          "kind": "resistor",
+          "label": "Resistor 2",
+          "x": 280,
+          "y": 132,
+          "value": 220
+        },
+        {
+          "color": "amber",
+          "id": "led2",
+          "kind": "led",
+          "label": "LED Kuning",
+          "x": 435,
+          "y": 52,
+          "value": 0
+        }
+      ],
+      "wires": [
+        {
+          "color": "signal",
+          "from_pin": "esp:D2",
+          "to_pin": "res1:1"
+        },
+        {
+          "color": "signal",
+          "from_pin": "res1:2",
+          "to_pin": "led1:A"
+        },
+        {
+          "color": "ground",
+          "from_pin": "led1:C",
+          "to_pin": "esp:GND3"
+        },
+        {
+          "color": "signal",
+          "from_pin": "esp:D4",
+          "to_pin": "res2:1"
+        },
+        {
+          "color": "signal",
+          "from_pin": "res2:2",
+          "to_pin": "led2:A"
+        },
+        {
+          "color": "ground",
+          "from_pin": "led2:C",
+          "to_pin": "esp:GND2"
+        }
+      ],
+      "button_pressed": {},
+      "distance_cm": 15,
+      "temp_c": 33,
+      "humidity_pct": 62,
+      "pot_value": 512,
+      "pir_motion": true,
+      "light_pct": 60
+    },
+    "expected": {
+      "error": "",
+      "final_buzzers": [],
+      "final_leds": [
+        "led2"
+      ],
+      "final_oled_text": "Siap",
+      "final_pins": {
+        "2": false,
+        "4": true
+      },
+      "final_relays": [],
+      "final_servo_angle": 0,
+      "ok": true,
+      "steps": [
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 200,
+          "explanation": "Membuka jalur Serial Monitor.",
+          "line_number": 2,
+          "line_text": "Serial.begin(115200);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 1
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 220,
+          "explanation": "Pin D2 diatur sebagai OUTPUT.",
+          "line_number": 3,
+          "line_text": "pinMode(2, OUTPUT);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 2
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 220,
+          "explanation": "Pin D4 diatur sebagai OUTPUT.",
+          "line_number": 4,
+          "line_text": "pinMode(4, OUTPUT);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 3
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 12,
+          "delay_ms": 360,
+          "explanation": "Pin D2 = HIGH (3.3V).",
+          "line_number": 8,
+          "line_text": "digitalWrite(2, HIGH);",
+          "lit_leds": [
+            "led1"
+          ],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": true
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 4
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 12,
+          "delay_ms": 360,
+          "explanation": "Pin D4 = LOW (0V).",
+          "line_number": 9,
+          "line_text": "digitalWrite(4, LOW);",
+          "lit_leds": [
+            "led1"
+          ],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": true,
+            "4": false
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 5
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 12,
+          "delay_ms": 240,
+          "explanation": "Mencetak pesan ke Serial Monitor.",
+          "line_number": 10,
+          "line_text": "Serial.println(\"LED Merah NYALA, LED Kuning PADAM\");",
+          "lit_leds": [
+            "led1"
+          ],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": true,
+            "4": false
+          },
+          "serial_line": "LED Merah NYALA, LED Kuning PADAM",
+          "servo_angle": 0,
+          "step_index": 6
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 12,
+          "delay_ms": 700,
+          "explanation": "Menunggu 700 ms.",
+          "line_number": 11,
+          "line_text": "delay(700);",
+          "lit_leds": [
+            "led1"
+          ],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": true,
+            "4": false
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 7
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 360,
+          "explanation": "Pin D2 = LOW (0V).",
+          "line_number": 12,
+          "line_text": "digitalWrite(2, LOW);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": false,
+            "4": false
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 8
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 12,
+          "delay_ms": 360,
+          "explanation": "Pin D4 = HIGH (3.3V).",
+          "line_number": 13,
+          "line_text": "digitalWrite(4, HIGH);",
+          "lit_leds": [
+            "led2"
+          ],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": false,
+            "4": true
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 9
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 12,
+          "delay_ms": 240,
+          "explanation": "Mencetak pesan ke Serial Monitor.",
+          "line_number": 14,
+          "line_text": "Serial.println(\"LED Merah PADAM, LED Kuning NYALA\");",
+          "lit_leds": [
+            "led2"
+          ],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": false,
+            "4": true
+          },
+          "serial_line": "LED Merah PADAM, LED Kuning NYALA",
+          "servo_angle": 0,
+          "step_index": 10
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 12,
+          "delay_ms": 700,
+          "explanation": "Menunggu 700 ms.",
+          "line_number": 15,
+          "line_text": "delay(700);",
+          "lit_leds": [
+            "led2"
+          ],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": false,
+            "4": true
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 11
+        }
+      ],
+      "total_duration_ms": 1400,
+      "warnings": []
+    }
+  },
+  {
+    "id": "button-led",
+    "request": {
+      "board": "ESP32",
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(4, INPUT);\n  pinMode(2, OUTPUT);\n  Serial.println(\"Klik tombol di kanvas lalu jalankan!\");\n}\n\nvoid loop() {\n  int tombol = digitalRead(4);\n  if (tombol == HIGH) {\n    digitalWrite(2, HIGH);\n    Serial.println(\"Tombol DITEKAN -> LED NYALA\");\n  } else {\n    digitalWrite(2, LOW);\n    Serial.println(\"Tombol DILEPAS -> LED PADAM\");\n  }\n  delay(500);\n}",
+      "parts": [
+        {
+          "color": "standard",
+          "id": "btn1",
+          "kind": "button",
+          "label": "Tombol 1",
+          "x": 350,
+          "y": 255,
+          "value": 0
+        },
+        {
+          "color": "standard",
+          "id": "res1",
+          "kind": "resistor",
+          "label": "Resistor 220",
+          "x": 355,
+          "y": 120,
+          "value": 220
+        },
+        {
+          "color": "red",
+          "id": "led1",
+          "kind": "led",
+          "label": "LED 1",
+          "x": 485,
+          "y": 92,
+          "value": 0
+        }
+      ],
+      "wires": [
+        {
+          "color": "input",
+          "from_pin": "esp:D4",
+          "to_pin": "btn1:1"
+        },
+        {
+          "color": "power",
+          "from_pin": "btn1:2",
+          "to_pin": "esp:3V3"
+        },
+        {
+          "color": "signal",
+          "from_pin": "esp:D2",
+          "to_pin": "res1:1"
+        },
+        {
+          "color": "signal",
+          "from_pin": "res1:2",
+          "to_pin": "led1:A"
+        },
+        {
+          "color": "ground",
+          "from_pin": "led1:C",
+          "to_pin": "esp:GND2"
+        }
+      ],
+      "button_pressed": {},
+      "distance_cm": 15,
+      "temp_c": 33,
+      "humidity_pct": 62,
+      "pot_value": 512,
+      "pir_motion": true,
+      "light_pct": 60
+    },
+    "expected": {
+      "error": "",
+      "final_buzzers": [],
+      "final_leds": [],
+      "final_oled_text": "Siap",
+      "final_pins": {
+        "2": false
+      },
+      "final_relays": [],
+      "final_servo_angle": 0,
+      "ok": true,
+      "steps": [
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 200,
+          "explanation": "Membuka jalur Serial Monitor.",
+          "line_number": 2,
+          "line_text": "Serial.begin(115200);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 1
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 220,
+          "explanation": "Pin D4 diatur sebagai INPUT.",
+          "line_number": 3,
+          "line_text": "pinMode(4, INPUT);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 2
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 220,
+          "explanation": "Pin D2 diatur sebagai OUTPUT.",
+          "line_number": 4,
+          "line_text": "pinMode(2, OUTPUT);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 3
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 240,
+          "explanation": "Mencetak pesan ke Serial Monitor.",
+          "line_number": 5,
+          "line_text": "Serial.println(\"Klik tombol di kanvas lalu jalankan!\");",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "Klik tombol di kanvas lalu jalankan!",
+          "servo_angle": 0,
+          "step_index": 4
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 260,
+          "explanation": "Baca pin D4 = LOW.",
+          "line_number": 9,
+          "line_text": "int tombol = digitalRead(4);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {},
+          "serial_line": "[D4] LOW",
+          "servo_angle": 0,
+          "step_index": 5
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 280,
+          "explanation": "Syarat (tombol == HIGH) SALAH -> cabang else.",
+          "line_number": 10,
+          "line_text": "if (tombol == HIGH) {",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 6
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 360,
+          "explanation": "Pin D2 = LOW (0V).",
+          "line_number": 14,
+          "line_text": "digitalWrite(2, LOW);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": false
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 7
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 240,
+          "explanation": "Mencetak pesan ke Serial Monitor.",
+          "line_number": 15,
+          "line_text": "Serial.println(\"Tombol DILEPAS -> LED PADAM\");",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": false
+          },
+          "serial_line": "Tombol DILEPAS -> LED PADAM",
+          "servo_angle": 0,
+          "step_index": 8
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 500,
+          "explanation": "Menunggu 500 ms.",
+          "line_number": 17,
+          "line_text": "delay(500);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": false
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 9
+        }
+      ],
+      "total_duration_ms": 500,
+      "warnings": []
+    }
+  },
+  {
+    "id": "distance-alarm",
+    "request": {
+      "board": "ESP32",
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(2, OUTPUT);\n  pinMode(19, OUTPUT);\n}\n\nvoid loop() {\n  int jarak = readDistanceCm();\n  if (jarak < 20) {\n    digitalWrite(2, HIGH);\n    tone(19, 1000);\n    Serial.println(\"AWAS! Benda dekat (< 20 cm)\");\n  } else {\n    digitalWrite(2, LOW);\n    noTone(19);\n    Serial.println(\"Jarak aman.\");\n  }\n  delay(600);\n}",
+      "parts": [
+        {
+          "color": "standard",
+          "id": "sr1",
+          "kind": "hc-sr04",
+          "label": "HC-SR04",
+          "x": 365,
+          "y": 245,
+          "value": 0
+        },
+        {
+          "color": "standard",
+          "id": "bz1",
+          "kind": "buzzer",
+          "label": "Buzzer",
+          "x": 505,
+          "y": 215,
+          "value": 0
+        },
+        {
+          "color": "standard",
+          "id": "res1",
+          "kind": "resistor",
+          "label": "Resistor 220",
+          "x": 355,
+          "y": 105,
+          "value": 220
+        },
+        {
+          "color": "red",
+          "id": "led1",
+          "kind": "led",
+          "label": "LED Alarm",
+          "x": 495,
+          "y": 78,
+          "value": 0
+        }
+      ],
+      "wires": [
+        {
+          "color": "input",
+          "from_pin": "esp:D5",
+          "to_pin": "sr1:TRIG"
+        },
+        {
+          "color": "input",
+          "from_pin": "esp:D18",
+          "to_pin": "sr1:ECHO"
+        },
+        {
+          "color": "signal",
+          "from_pin": "esp:D19",
+          "to_pin": "bz1:+"
+        },
+        {
+          "color": "ground",
+          "from_pin": "bz1:-",
+          "to_pin": "esp:GND2"
+        },
+        {
+          "color": "signal",
+          "from_pin": "esp:D2",
+          "to_pin": "res1:1"
+        },
+        {
+          "color": "signal",
+          "from_pin": "res1:2",
+          "to_pin": "led1:A"
+        },
+        {
+          "color": "ground",
+          "from_pin": "led1:C",
+          "to_pin": "esp:GND2"
+        }
+      ],
+      "button_pressed": {},
+      "distance_cm": 15,
+      "temp_c": 33,
+      "humidity_pct": 62,
+      "pot_value": 512,
+      "pir_motion": true,
+      "light_pct": 60
+    },
+    "expected": {
+      "error": "",
+      "final_buzzers": [
+        "bz1"
+      ],
+      "final_leds": [
+        "led1"
+      ],
+      "final_oled_text": "Siap",
+      "final_pins": {
+        "2": true
+      },
+      "final_relays": [],
+      "final_servo_angle": 0,
+      "ok": true,
+      "steps": [
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 200,
+          "explanation": "Membuka jalur Serial Monitor.",
+          "line_number": 2,
+          "line_text": "Serial.begin(115200);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 1
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 220,
+          "explanation": "Pin D2 diatur sebagai OUTPUT.",
+          "line_number": 3,
+          "line_text": "pinMode(2, OUTPUT);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 2
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 220,
+          "explanation": "Pin D19 diatur sebagai OUTPUT.",
+          "line_number": 4,
+          "line_text": "pinMode(19, OUTPUT);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 3
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 5,
+          "delay_ms": 300,
+          "explanation": "HC-SR04 mengukur jarak 15 cm.",
+          "line_number": 8,
+          "line_text": "int jarak = readDistanceCm();",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {},
+          "serial_line": "[HC-SR04] Jarak = 15 cm",
+          "servo_angle": 0,
+          "step_index": 4
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 280,
+          "explanation": "Syarat (jarak < 20) BENAR -> jalankan blok if.",
+          "line_number": 9,
+          "line_text": "if (jarak < 20) {",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 5
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 12,
+          "delay_ms": 360,
+          "explanation": "Pin D2 = HIGH (3.3V).",
+          "line_number": 10,
+          "line_text": "digitalWrite(2, HIGH);",
+          "lit_leds": [
+            "led1"
+          ],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": true
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 6
+        },
+        {
+          "active_buzzers": [
+            "bz1"
+          ],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 30,
+          "delay_ms": 420,
+          "explanation": "Buzzer D19 berbunyi 1000 Hz.",
+          "line_number": 11,
+          "line_text": "tone(19, 1000);",
+          "lit_leds": [
+            "led1"
+          ],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": true
+          },
+          "serial_line": "[Buzzer D19] 1000 Hz",
+          "servo_angle": 0,
+          "step_index": 7
+        },
+        {
+          "active_buzzers": [
+            "bz1"
+          ],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 30,
+          "delay_ms": 240,
+          "explanation": "Mencetak pesan ke Serial Monitor.",
+          "line_number": 12,
+          "line_text": "Serial.println(\"AWAS! Benda dekat (< 20 cm)\");",
+          "lit_leds": [
+            "led1"
+          ],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": true
+          },
+          "serial_line": "AWAS! Benda dekat (< 20 cm)",
+          "servo_angle": 0,
+          "step_index": 8
+        },
+        {
+          "active_buzzers": [
+            "bz1"
+          ],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 30,
+          "delay_ms": 600,
+          "explanation": "Menunggu 600 ms.",
+          "line_number": 18,
+          "line_text": "delay(600);",
+          "lit_leds": [
+            "led1"
+          ],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": true
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 9
+        }
+      ],
+      "total_duration_ms": 600,
+      "warnings": []
+    }
+  },
+  {
+    "id": "temp-monitor",
+    "request": {
+      "board": "ESP32",
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(2, OUTPUT);\n  Serial.println(\"DHT22 siap memantau suhu.\");\n}\n\nvoid loop() {\n  int suhu = readTempC();\n  if (suhu > 30) {\n    digitalWrite(2, HIGH);\n    Serial.println(\"Peringatan: Suhu panas (> 30 C)\");\n  } else {\n    digitalWrite(2, LOW);\n    Serial.println(\"Suhu normal.\");\n  }\n  delay(700);\n}",
+      "parts": [
+        {
+          "color": "standard",
+          "id": "dht1",
+          "kind": "dht22",
+          "label": "DHT22",
+          "x": 375,
+          "y": 240,
+          "value": 0
+        },
+        {
+          "color": "standard",
+          "id": "res1",
+          "kind": "resistor",
+          "label": "Resistor 220",
+          "x": 355,
+          "y": 110,
+          "value": 220
+        },
+        {
+          "color": "red",
+          "id": "led1",
+          "kind": "led",
+          "label": "LED Panas",
+          "x": 485,
+          "y": 84,
+          "value": 0
+        }
+      ],
+      "wires": [
+        {
+          "color": "input",
+          "from_pin": "esp:D15",
+          "to_pin": "dht1:DATA"
+        },
+        {
+          "color": "ground",
+          "from_pin": "dht1:GND",
+          "to_pin": "esp:GND2"
+        },
+        {
+          "color": "signal",
+          "from_pin": "esp:D2",
+          "to_pin": "res1:1"
+        },
+        {
+          "color": "signal",
+          "from_pin": "res1:2",
+          "to_pin": "led1:A"
+        },
+        {
+          "color": "ground",
+          "from_pin": "led1:C",
+          "to_pin": "esp:GND2"
+        }
+      ],
+      "button_pressed": {},
+      "distance_cm": 15,
+      "temp_c": 33,
+      "humidity_pct": 62,
+      "pot_value": 512,
+      "pir_motion": true,
+      "light_pct": 60
+    },
+    "expected": {
+      "error": "",
+      "final_buzzers": [],
+      "final_leds": [
+        "led1"
+      ],
+      "final_oled_text": "Siap",
+      "final_pins": {
+        "2": true
+      },
+      "final_relays": [],
+      "final_servo_angle": 0,
+      "ok": true,
+      "steps": [
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 200,
+          "explanation": "Membuka jalur Serial Monitor.",
+          "line_number": 2,
+          "line_text": "Serial.begin(115200);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 1
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 220,
+          "explanation": "Pin D2 diatur sebagai OUTPUT.",
+          "line_number": 3,
+          "line_text": "pinMode(2, OUTPUT);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 2
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 240,
+          "explanation": "Mencetak pesan ke Serial Monitor.",
+          "line_number": 4,
+          "line_text": "Serial.println(\"DHT22 siap memantau suhu.\");",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "DHT22 siap memantau suhu.",
+          "servo_angle": 0,
+          "step_index": 3
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 4,
+          "delay_ms": 300,
+          "explanation": "DHT22 membaca suhu 33 C, kelembapan 62%.",
+          "line_number": 8,
+          "line_text": "int suhu = readTempC();",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {},
+          "serial_line": "[DHT22] Suhu = 33 C (62%)",
+          "servo_angle": 0,
+          "step_index": 4
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 280,
+          "explanation": "Syarat (suhu > 30) BENAR -> jalankan blok if.",
+          "line_number": 9,
+          "line_text": "if (suhu > 30) {",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 5
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 12,
+          "delay_ms": 360,
+          "explanation": "Pin D2 = HIGH (3.3V).",
+          "line_number": 10,
+          "line_text": "digitalWrite(2, HIGH);",
+          "lit_leds": [
+            "led1"
+          ],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": true
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 6
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 12,
+          "delay_ms": 240,
+          "explanation": "Mencetak pesan ke Serial Monitor.",
+          "line_number": 11,
+          "line_text": "Serial.println(\"Peringatan: Suhu panas (> 30 C)\");",
+          "lit_leds": [
+            "led1"
+          ],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": true
+          },
+          "serial_line": "Peringatan: Suhu panas (> 30 C)",
+          "servo_angle": 0,
+          "step_index": 7
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 12,
+          "delay_ms": 700,
+          "explanation": "Menunggu 700 ms.",
+          "line_number": 16,
+          "line_text": "delay(700);",
+          "lit_leds": [
+            "led1"
+          ],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": true
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 8
+        }
+      ],
+      "total_duration_ms": 700,
+      "warnings": []
+    }
+  },
+  {
+    "id": "smart-door",
+    "request": {
+      "board": "ESP32",
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(19, OUTPUT);\n  oledPrint(\"Pintu Terkunci\");\n}\n\nvoid loop() {\n  int gerak = readMotion();\n  if (gerak == HIGH) {\n    oledPrint(\"Pintu TERBUKA\");\n    servoWrite(5, 90);\n    tone(19, 1400);\n    delay(400);\n    noTone(19);\n  } else {\n    oledPrint(\"Pintu Terkunci\");\n    servoWrite(5, 0);\n    noTone(19);\n  }\n  delay(500);\n}",
+      "parts": [
+        {
+          "color": "standard",
+          "id": "pir1",
+          "kind": "pir",
+          "label": "Sensor PIR",
+          "x": 280,
+          "y": 245,
+          "value": 0
+        },
+        {
+          "color": "standard",
+          "id": "srv1",
+          "kind": "servo",
+          "label": "Servo SG90",
+          "x": 445,
+          "y": 230,
+          "value": 0
+        },
+        {
+          "color": "standard",
+          "id": "oled1",
+          "kind": "oled",
+          "label": "OLED 0.96",
+          "x": 285,
+          "y": 42,
+          "value": 0
+        },
+        {
+          "color": "standard",
+          "id": "bz1",
+          "kind": "buzzer",
+          "label": "Buzzer",
+          "x": 470,
+          "y": 74,
+          "value": 0
+        }
+      ],
+      "wires": [
+        {
+          "color": "input",
+          "from_pin": "esp:D18",
+          "to_pin": "pir1:OUT"
+        },
+        {
+          "color": "ground",
+          "from_pin": "pir1:GND",
+          "to_pin": "esp:GND3"
+        },
+        {
+          "color": "signal",
+          "from_pin": "esp:D19",
+          "to_pin": "bz1:+"
+        },
+        {
+          "color": "ground",
+          "from_pin": "bz1:-",
+          "to_pin": "esp:GND3"
+        },
+        {
+          "color": "input",
+          "from_pin": "esp:D21",
+          "to_pin": "oled1:SDA"
+        },
+        {
+          "color": "input",
+          "from_pin": "esp:D22",
+          "to_pin": "oled1:SCL"
+        },
+        {
+          "color": "signal",
+          "from_pin": "esp:D5",
+          "to_pin": "srv1:SIG"
+        }
+      ],
+      "button_pressed": {},
+      "distance_cm": 15,
+      "temp_c": 33,
+      "humidity_pct": 62,
+      "pot_value": 512,
+      "pir_motion": true,
+      "light_pct": 60
+    },
+    "expected": {
+      "error": "",
+      "final_buzzers": [],
+      "final_leds": [],
+      "final_oled_text": "Pintu TERBUKA",
+      "final_pins": {},
+      "final_relays": [],
+      "final_servo_angle": 90,
+      "ok": true,
+      "steps": [
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 200,
+          "explanation": "Membuka jalur Serial Monitor.",
+          "line_number": 2,
+          "line_text": "Serial.begin(115200);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 1
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 220,
+          "explanation": "Pin D19 diatur sebagai OUTPUT.",
+          "line_number": 3,
+          "line_text": "pinMode(19, OUTPUT);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 2
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 15,
+          "delay_ms": 300,
+          "explanation": "Layar OLED menampilkan: Pintu Terkunci",
+          "line_number": 4,
+          "line_text": "oledPrint(\"Pintu Terkunci\");",
+          "lit_leds": [],
+          "oled_text": "Pintu Terkunci",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "[OLED] Pintu Terkunci",
+          "servo_angle": 0,
+          "step_index": 3
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 3,
+          "delay_ms": 280,
+          "explanation": "Sensor PIR: HIGH (ada gerakan).",
+          "line_number": 8,
+          "line_text": "int gerak = readMotion();",
+          "lit_leds": [],
+          "oled_text": "Pintu Terkunci",
+          "phase": "loop",
+          "pin_states": {},
+          "serial_line": "[PIR] HIGH (ada gerakan)",
+          "servo_angle": 0,
+          "step_index": 4
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 280,
+          "explanation": "Syarat (gerak == HIGH) BENAR -> jalankan blok if.",
+          "line_number": 9,
+          "line_text": "if (gerak == HIGH) {",
+          "lit_leds": [],
+          "oled_text": "Pintu Terkunci",
+          "phase": "loop",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 5
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 15,
+          "delay_ms": 300,
+          "explanation": "Layar OLED menampilkan: Pintu TERBUKA",
+          "line_number": 10,
+          "line_text": "oledPrint(\"Pintu TERBUKA\");",
+          "lit_leds": [],
+          "oled_text": "Pintu TERBUKA",
+          "phase": "loop",
+          "pin_states": {},
+          "serial_line": "[OLED] Pintu TERBUKA",
+          "servo_angle": 0,
+          "step_index": 6
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 60,
+          "delay_ms": 380,
+          "explanation": "Servo SG90 diputar ke sudut 90 derajat.",
+          "line_number": 11,
+          "line_text": "servoWrite(5, 90);",
+          "lit_leds": [],
+          "oled_text": "Pintu TERBUKA",
+          "phase": "loop",
+          "pin_states": {},
+          "serial_line": "[Servo] Sudut = 90 deg",
+          "servo_angle": 90,
+          "step_index": 7
+        },
+        {
+          "active_buzzers": [
+            "bz1"
+          ],
+          "active_relays": [],
+          "buzzer_freq": 1400,
+          "current_ma": 18,
+          "delay_ms": 420,
+          "explanation": "Buzzer D19 berbunyi 1400 Hz.",
+          "line_number": 12,
+          "line_text": "tone(19, 1400);",
+          "lit_leds": [],
+          "oled_text": "Pintu TERBUKA",
+          "phase": "loop",
+          "pin_states": {},
+          "serial_line": "[Buzzer D19] 1400 Hz",
+          "servo_angle": 90,
+          "step_index": 8
+        },
+        {
+          "active_buzzers": [
+            "bz1"
+          ],
+          "active_relays": [],
+          "buzzer_freq": 1400,
+          "current_ma": 18,
+          "delay_ms": 400,
+          "explanation": "Menunggu 400 ms.",
+          "line_number": 13,
+          "line_text": "delay(400);",
+          "lit_leds": [],
+          "oled_text": "Pintu TERBUKA",
+          "phase": "loop",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 90,
+          "step_index": 9
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 0,
+          "current_ma": 0,
+          "delay_ms": 260,
+          "explanation": "Buzzer D19 dimatikan.",
+          "line_number": 14,
+          "line_text": "noTone(19);",
+          "lit_leds": [],
+          "oled_text": "Pintu TERBUKA",
+          "phase": "loop",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 90,
+          "step_index": 10
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1400,
+          "current_ma": 0,
+          "delay_ms": 500,
+          "explanation": "Menunggu 500 ms.",
+          "line_number": 20,
+          "line_text": "delay(500);",
+          "lit_leds": [],
+          "oled_text": "Pintu TERBUKA",
+          "phase": "loop",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 90,
+          "step_index": 11
+        }
+      ],
+      "total_duration_ms": 900,
+      "warnings": []
+    }
+  },
+  {
+    "id": "blank",
+    "request": {
+      "board": "ESP32",
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(2, OUTPUT);\n  Serial.println(\"Tarik komponen dari ESP32 Kit lalu sambungkan ke pin D2 & GND.\");\n}\n\nvoid loop() {\n  digitalWrite(2, HIGH);\n  delay(600);\n  digitalWrite(2, LOW);\n  delay(600);\n}",
+      "parts": [],
+      "wires": [],
+      "button_pressed": {},
+      "distance_cm": 15,
+      "temp_c": 33,
+      "humidity_pct": 62,
+      "pot_value": 512,
+      "pir_motion": true,
+      "light_pct": 60
+    },
+    "expected": {
+      "error": "",
+      "final_buzzers": [],
+      "final_leds": [],
+      "final_oled_text": "Siap",
+      "final_pins": {
+        "2": false
+      },
+      "final_relays": [],
+      "final_servo_angle": 0,
+      "ok": true,
+      "steps": [
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 200,
+          "explanation": "Membuka jalur Serial Monitor.",
+          "line_number": 2,
+          "line_text": "Serial.begin(115200);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 1
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 220,
+          "explanation": "Pin D2 diatur sebagai OUTPUT.",
+          "line_number": 3,
+          "line_text": "pinMode(2, OUTPUT);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 2
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 240,
+          "explanation": "Mencetak pesan ke Serial Monitor.",
+          "line_number": 4,
+          "line_text": "Serial.println(\"Tarik komponen dari ESP32 Kit lalu sambungkan ke pin D2 & GND.\");",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "setup",
+          "pin_states": {},
+          "serial_line": "Tarik komponen dari ESP32 Kit lalu sambungkan ke pin D2 & GND.",
+          "servo_angle": 0,
+          "step_index": 3
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 360,
+          "explanation": "Pin D2 = HIGH (3.3V).",
+          "line_number": 8,
+          "line_text": "digitalWrite(2, HIGH);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": true
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 4
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 600,
+          "explanation": "Menunggu 600 ms.",
+          "line_number": 9,
+          "line_text": "delay(600);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": true
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 5
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 360,
+          "explanation": "Pin D2 = LOW (0V).",
+          "line_number": 10,
+          "line_text": "digitalWrite(2, LOW);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": false
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 6
+        },
+        {
+          "active_buzzers": [],
+          "active_relays": [],
+          "buzzer_freq": 1000,
+          "current_ma": 0,
+          "delay_ms": 600,
+          "explanation": "Menunggu 600 ms.",
+          "line_number": 11,
+          "line_text": "delay(600);",
+          "lit_leds": [],
+          "oled_text": "Siap",
+          "phase": "loop",
+          "pin_states": {
+            "2": false
+          },
+          "serial_line": "",
+          "servo_angle": 0,
+          "step_index": 7
+        }
+      ],
+      "total_duration_ms": 1200,
+      "warnings": []
+    }
+  },
+  {
+    "id": "wifi-uplink",
+    "request": {
+      "board": "ESP32",
+      "code": "void setup() {\n  Serial.begin(115200);\n  WiFi.begin(\"Wokwi-GUEST\", \"\");\n  Serial.println(\"Menghubungkan WiFi...\");\n}\n\nvoid loop() {\n  int statusWifi = WiFi.status();\n  if (statusWifi == 3) {\n    int suhu = readTempC();\n    oledPrint(WiFi.localIP());\n    Serial.println(\"Data suhu terkirim.\");\n  } else {\n    oledPrint(\"WiFi putus\");\n    Serial.println(\"WiFi putus\");\n  }\n  delay(800);\n}",
+      "parts": [
+        {
+          "id": "dht1",
+          "kind": "dht22",
+          "label": "DHT22",
+          "value": 0
+        },
+        {
+          "id": "oled1",
+          "kind": "oled",
+          "label": "OLED 0.96",
+          "value": 0
+        }
+      ],
+      "wires": [
+        {
+          "from_pin": "oled1:VCC",
+          "to_pin": "esp:3V3"
+        },
+        {
+          "from_pin": "oled1:GND",
+          "to_pin": "esp:GND1"
+        },
+        {
+          "from_pin": "oled1:SCL",
+          "to_pin": "esp:D22"
+        },
+        {
+          "from_pin": "oled1:SDA",
+          "to_pin": "esp:D21"
+        },
+        {
+          "from_pin": "dht1:VCC",
+          "to_pin": "esp:3V3"
+        },
+        {
+          "from_pin": "dht1:DATA",
+          "to_pin": "esp:D15"
+        },
+        {
+          "from_pin": "dht1:GND",
+          "to_pin": "esp:GND2"
+        }
+      ],
+      "button_pressed": {},
+      "distance_cm": 15,
+      "temp_c": 33,
+      "humidity_pct": 62,
+      "pot_value": 512,
+      "pir_motion": false,
+      "light_pct": 60,
+      "wifi_connected": true,
+      "wifi_ssid": "Wokwi-GUEST"
+    },
+    "expected": {
+      "ok": true,
+      "error": "",
+      "warnings": [],
+      "final_pins": {},
+      "final_leds": [],
+      "final_buzzers": [],
+      "final_relays": [],
+      "final_servo_angle": 0,
+      "final_oled_text": "10.10.0.2",
+      "total_duration_ms": 800,
+      "steps": [
+        {
+          "step_index": 1,
+          "phase": "setup",
+          "line_number": 2,
+          "line_text": "Serial.begin(115200);",
+          "explanation": "Membuka jalur Serial Monitor.",
+          "pin_states": {},
+          "lit_leds": [],
+          "active_buzzers": [],
+          "buzzer_freq": 1000,
+          "active_relays": [],
+          "servo_angle": 0,
+          "oled_text": "Siap",
+          "delay_ms": 200,
+          "serial_line": "",
+          "current_ma": 0
+        },
+        {
+          "step_index": 2,
+          "phase": "setup",
+          "line_number": 3,
+          "line_text": "WiFi.begin(\"Wokwi-GUEST\", \"\");",
+          "explanation": "WiFi terhubung ke Wokwi-GUEST dengan IP 10.10.0.2.",
+          "pin_states": {},
+          "lit_leds": [],
+          "active_buzzers": [],
+          "buzzer_freq": 1000,
+          "active_relays": [],
+          "servo_angle": 0,
+          "oled_text": "Siap",
+          "delay_ms": 900,
+          "serial_line": "[WiFi] Terhubung ke Wokwi-GUEST! IP = 10.10.0.2",
+          "current_ma": 0
+        },
+        {
+          "step_index": 3,
+          "phase": "setup",
+          "line_number": 4,
+          "line_text": "Serial.println(\"Menghubungkan WiFi...\");",
+          "explanation": "Mencetak pesan ke Serial Monitor.",
+          "pin_states": {},
+          "lit_leds": [],
+          "active_buzzers": [],
+          "buzzer_freq": 1000,
+          "active_relays": [],
+          "servo_angle": 0,
+          "oled_text": "Siap",
+          "delay_ms": 240,
+          "serial_line": "Menghubungkan WiFi...",
+          "current_ma": 0
+        },
+        {
+          "step_index": 4,
+          "phase": "loop",
+          "line_number": 8,
+          "line_text": "int statusWifi = WiFi.status();",
+          "explanation": "Cek status WiFi: terhubung (3).",
+          "pin_states": {},
+          "lit_leds": [],
+          "active_buzzers": [],
+          "buzzer_freq": 1000,
+          "active_relays": [],
+          "servo_angle": 0,
+          "oled_text": "Siap",
+          "delay_ms": 260,
+          "serial_line": "[WiFi] Status = WL_CONNECTED (3)",
+          "current_ma": 0
+        },
+        {
+          "step_index": 5,
+          "phase": "loop",
+          "line_number": 9,
+          "line_text": "if (statusWifi == 3) {",
+          "explanation": "Syarat (statusWifi == 3) BENAR -> jalankan blok if.",
+          "pin_states": {},
+          "lit_leds": [],
+          "active_buzzers": [],
+          "buzzer_freq": 1000,
+          "active_relays": [],
+          "servo_angle": 0,
+          "oled_text": "Siap",
+          "delay_ms": 280,
+          "serial_line": "",
+          "current_ma": 0
+        },
+        {
+          "step_index": 6,
+          "phase": "loop",
+          "line_number": 10,
+          "line_text": "int suhu = readTempC();",
+          "explanation": "DHT22 membaca suhu 33 C, kelembapan 62%.",
+          "pin_states": {},
+          "lit_leds": [],
+          "active_buzzers": [],
+          "buzzer_freq": 1000,
+          "active_relays": [],
+          "servo_angle": 0,
+          "oled_text": "Siap",
+          "delay_ms": 300,
+          "serial_line": "[DHT22] Suhu = 33 C (62%)",
+          "current_ma": 4
+        },
+        {
+          "step_index": 7,
+          "phase": "loop",
+          "line_number": 11,
+          "line_text": "oledPrint(WiFi.localIP());",
+          "explanation": "Layar OLED menampilkan: 10.10.0.2",
+          "pin_states": {},
+          "lit_leds": [],
+          "active_buzzers": [],
+          "buzzer_freq": 1000,
+          "active_relays": [],
+          "servo_angle": 0,
+          "oled_text": "10.10.0.2",
+          "delay_ms": 300,
+          "serial_line": "[OLED] 10.10.0.2",
+          "current_ma": 15
+        },
+        {
+          "step_index": 8,
+          "phase": "loop",
+          "line_number": 12,
+          "line_text": "Serial.println(\"Data suhu terkirim.\");",
+          "explanation": "Mencetak pesan ke Serial Monitor.",
+          "pin_states": {},
+          "lit_leds": [],
+          "active_buzzers": [],
+          "buzzer_freq": 1000,
+          "active_relays": [],
+          "servo_angle": 0,
+          "oled_text": "10.10.0.2",
+          "delay_ms": 240,
+          "serial_line": "Data suhu terkirim.",
+          "current_ma": 0
+        },
+        {
+          "step_index": 9,
+          "phase": "loop",
+          "line_number": 17,
+          "line_text": "delay(800);",
+          "explanation": "Menunggu 800 ms.",
+          "pin_states": {},
+          "lit_leds": [],
+          "active_buzzers": [],
+          "buzzer_freq": 1000,
+          "active_relays": [],
+          "servo_angle": 0,
+          "oled_text": "10.10.0.2",
+          "delay_ms": 800,
+          "serial_line": "",
+          "current_ma": 0
+        }
+      ]
+    }
+  }
+]

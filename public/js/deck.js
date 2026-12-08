@@ -6,13 +6,11 @@ window.BelajarDeck = (function () {
   let codeTimer = null;
   let onLaunchProject = null;
 
-  function escapeHtml(text) {
-    return String(text)
-      .replaceAll('&', '&amp;')
-      .replaceAll('<', '&lt;')
-      .replaceAll('>', '&gt;')
-      .replaceAll('"', '&quot;');
-  }
+  const escapeHtml = (window.UiKit && window.UiKit.escapeHtml) || ((text) => String(text)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;'));
 
   function clearTimers() {
     if (codeTimer) {
@@ -22,21 +20,17 @@ window.BelajarDeck = (function () {
   }
 
   // LANGKAH 1: Mini-Lab Rumah Pintar (slider suhu + toggle siang/malam -> lihat Sensor -> ESP32 -> Aksi).
+  // LANGKAH 1: Lampu Teras Otomatis (satu sensor cahaya, satu lampu — contoh sehari-hari).
   function renderIotHomeLab(host) {
-    let tempC = 26;
     let isNight = false;
 
     host.innerHTML = `
       <div class="lab-head">
         <span class="lab-badge">Praktik Langsung</span>
-        <span class="lab-title">Simulasi Rumah Pintar IoT</span>
+        <span class="lab-title">Lampu Teras Otomatis</span>
       </div>
 
       <div class="lab-controls-row">
-        <label class="lab-slider-field" for="lab-temp-slider">
-          <span id="lab-temp-readout">Suhu Ruangan: <strong>26 C</strong> (Sejuk)</span>
-          <input type="range" id="lab-temp-slider" class="mora-range" min="20" max="40" value="${tempC}">
-        </label>
         <button type="button" id="lab-night-btn" class="mini-seg-btn" aria-pressed="false">
           Kondisi: Siang (Terang)
         </button>
@@ -49,83 +43,52 @@ window.BelajarDeck = (function () {
       </div>
     `;
 
-    const slider = host.querySelector('#lab-temp-slider');
-    const readout = host.querySelector('#lab-temp-readout');
     const nightBtn = host.querySelector('#lab-night-btn');
     const svgHost = host.querySelector('#lab-home-svg-host');
     const noteEl = host.querySelector('#lab-home-note');
 
-    if (window.MoraUI) {
-      window.MoraUI.bindRanges(host);
-    }
-
     function updateVisuals() {
-      const fanOn = tempC >= 30;
       const lampOn = isNight;
-      const fanStroke = fanOn ? '#E86032' : '#6B655E';
-      const lampStroke = lampOn ? '#F59E0B' : '#6B655E';
-      const fanClass = fanOn ? 'flow-path is-fast' : '';
+      // Dashed flow runs only while the lamp is on: it marks live current direction.
+      const lampStroke = lampOn ? 'var(--ink)' : 'var(--border-strong)';
       const lampClass = lampOn ? 'flow-path' : '';
 
-      readout.innerHTML = `Suhu Ruangan: <strong>${tempC} C</strong> ${fanOn ? '(Panas)' : '(Sejuk)'}`;
       nightBtn.setAttribute('aria-pressed', String(isNight));
       nightBtn.classList.toggle('primary-btn', isNight);
       nightBtn.textContent = isNight ? 'Kondisi: Malam (Gelap)' : 'Kondisi: Siang (Terang)';
 
       svgHost.innerHTML = `
-        <svg class="lab-svg" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Simulasi sensor suhu dan cahaya ke ESP32 lalu menggerakkan kipas dan lampu teras">
-          <!-- Sensor Suhu -->
-          <rect x="16" y="22" width="136" height="72" rx="8" fill="#252320" stroke="${fanStroke}" stroke-width="1.8"/>
-          <text x="84" y="50" text-anchor="middle" fill="#F4F1EC" font-size="12.5" font-weight="700">Sensor Suhu</text>
-          <text x="84" y="72" text-anchor="middle" fill="${fanOn ? '#F59E0B' : '#BDB6AC'}" font-family="Consolas, monospace" font-size="13" font-weight="700">${tempC} C</text>
-
+        <svg class="lab-svg" viewBox="0 0 560 150" width="560" height="150" role="img" aria-label="Simulasi sensor cahaya ke ESP32 lalu menyalakan lampu teras saat malam">
           <!-- Sensor Cahaya -->
-          <rect x="16" y="124" width="136" height="72" rx="8" fill="#252320" stroke="${lampStroke}" stroke-width="1.8"/>
-          <text x="84" y="152" text-anchor="middle" fill="#F4F1EC" font-size="12.5" font-weight="700">Sensor Cahaya</text>
-          <text x="84" y="174" text-anchor="middle" fill="${lampOn ? '#F59E0B' : '#BDB6AC'}" font-family="Consolas, monospace" font-size="12.5" font-weight="700">${isNight ? 'GELAP (10%)' : 'TERANG (85%)'}</text>
+          <rect x="16" y="39" width="136" height="72" rx="8" fill="var(--surface)" stroke="${lampStroke}" stroke-width="1.6"/>
+          <text x="84" y="67" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="700">Sensor Cahaya</text>
+          <text x="84" y="89" text-anchor="middle" fill="${lampOn ? 'var(--ink)' : 'var(--ink-muted)'}" font-family="Consolas, monospace" font-size="12.5" font-weight="700">${isNight ? 'GELAP (10%)' : 'TERANG (85%)'}</text>
 
           <!-- Jalur ke ESP32 -->
-          <path d="M 152 58 L 210 58 L 210 92 L 222 92" fill="none" stroke="${fanStroke}" stroke-width="3" class="${fanClass}"/>
-          <path d="M 152 160 L 210 160 L 210 128 L 222 128" fill="none" stroke="${lampStroke}" stroke-width="3" class="${lampClass}"/>
+          <path d="M 152 75 L 222 75" fill="none" stroke="${lampStroke}" stroke-width="3" class="${lampClass}"/>
 
           <!-- Otak ESP32 -->
-          <rect x="224" y="42" width="116" height="136" rx="10" fill="#181716" stroke="#E86032" stroke-width="2"/>
-          <rect x="252" y="54" width="60" height="36" rx="3" fill="#9E9B97"/>
-          <text x="282" y="76" text-anchor="middle" fill="#181614" font-size="11" font-weight="700">ESP32</text>
-          <text x="282" y="114" text-anchor="middle" fill="#EAE6DF" font-family="Consolas, monospace" font-size="10">suhu &gt;= 30 ?</text>
-          <text x="282" y="132" text-anchor="middle" fill="${fanOn ? '#4ADE80' : '#9A948B'}" font-family="Consolas, monospace" font-size="10.5" font-weight="700">${fanOn ? 'YA -> Kipas ON' : 'TIDAK'}</text>
-          <text x="282" y="154" text-anchor="middle" fill="#EAE6DF" font-family="Consolas, monospace" font-size="10">gelap ?</text>
-          <text x="282" y="170" text-anchor="middle" fill="${lampOn ? '#FBBF24' : '#9A948B'}" font-family="Consolas, monospace" font-size="10.5" font-weight="700">${lampOn ? 'YA -> Lampu ON' : 'TIDAK'}</text>
+          <rect x="224" y="25" width="116" height="100" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="282" y="57" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">ESP32</text>
+          <text x="282" y="89" text-anchor="middle" fill="var(--ink-muted)" font-family="Consolas, monospace" font-size="10">gelap ?</text>
+          <text x="282" y="107" text-anchor="middle" fill="${lampOn ? 'var(--ink)' : 'var(--ink-muted)'}" font-family="Consolas, monospace" font-size="10.5" font-weight="700">${lampOn ? 'YA -> Lampu ON' : 'TIDAK'}</text>
 
           <!-- Jalur ke Aksi -->
-          <path d="M 340 92 L 368 92 L 368 58 L 404 58" fill="none" stroke="${fanStroke}" stroke-width="3" class="${fanClass}"/>
-          <path d="M 340 128 L 368 128 L 368 160 L 404 160" fill="none" stroke="${lampStroke}" stroke-width="3" class="${lampClass}"/>
+          <path d="M 340 75 L 404 75" fill="none" stroke="${lampStroke}" stroke-width="3" class="${lampClass}"/>
 
-          <!-- Aksi 1: Kipas & Notif -->
-          <rect x="406" y="22" width="138" height="72" rx="8" fill="${fanOn ? '#382219' : '#252320'}" stroke="${fanStroke}" stroke-width="1.8"/>
-          <circle cx="436" cy="58" r="15" fill="none" stroke="${fanOn ? '#F27E56' : '#7D756C'}" stroke-width="2" stroke-dasharray="${fanOn ? '6 4' : 'none'}"/>
-          <circle cx="436" cy="58" r="4" fill="${fanOn ? '#F27E56' : '#7D756C'}"/>
-          <text x="494" y="52" text-anchor="middle" fill="#F4F1EC" font-size="12" font-weight="700">Kipas</text>
-          <text x="494" y="72" text-anchor="middle" fill="${fanOn ? '#4ADE80' : '#9A948B'}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">${fanOn ? 'MENYALA' : 'DIAM'}</text>
-
-          <!-- Aksi 2: Lampu Teras -->
-          <rect x="406" y="124" width="138" height="72" rx="8" fill="${lampOn ? '#2D2415' : '#252320'}" stroke="${lampStroke}" stroke-width="1.8"/>
-          ${lampOn ? '<circle cx="436" cy="160" r="18" fill="rgba(245,158,11,0.35)"/>' : ''}
-          <circle cx="436" cy="160" r="10" fill="${lampOn ? '#F59E0B' : '#4A4540'}" stroke="#181614" stroke-width="1.5"/>
-          <text x="494" y="154" text-anchor="middle" fill="#F4F1EC" font-size="12" font-weight="700">Lampu Teras</text>
-          <text x="494" y="174" text-anchor="middle" fill="${lampOn ? '#FBBF24' : '#9A948B'}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">${lampOn ? 'MENYALA' : 'PADAM'}</text>
+          <!-- Aksi: Lampu Teras -->
+          <rect x="406" y="39" width="138" height="72" rx="8" fill="var(--surface)" stroke="${lampStroke}" stroke-width="1.6"/>
+          <circle cx="436" cy="75" r="10" fill="${lampOn ? 'var(--ink)' : 'none'}" stroke="${lampOn ? 'var(--ink)' : 'var(--ink-muted)'}" stroke-width="1.5"/>
+          <text x="494" y="69" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">Lampu Teras</text>
+          <text x="494" y="89" text-anchor="middle" fill="${lampOn ? 'var(--ink)' : 'var(--ink-muted)'}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">${lampOn ? 'MENYALA' : 'PADAM'}</text>
         </svg>
       `;
 
-      noteEl.textContent = fanOn || lampOn
-        ? 'ESP32 mengirim perintah otomatis ke perangkat dan status ke HP lewat Wi-Fi.'
-        : 'Geser suhu ke 30 C atau ubah ke Malam untuk melihat IoT bereaksi.';
+      noteEl.textContent = lampOn
+        ? 'Malam hari: sensor membaca gelap, ESP32 menyalakan lampu teras sendiri.'
+        : 'Siang hari: cahaya cukup, ESP32 membiarkan lampu teras padam. Coba ganti ke Malam.';
     }
 
-    slider.addEventListener('input', (ev) => {
-      tempC = Number(ev.target.value);
-      updateVisuals();
-    });
     nightBtn.addEventListener('click', () => {
       isNight = !isNight;
       updateVisuals();
@@ -133,7 +96,6 @@ window.BelajarDeck = (function () {
 
     updateVisuals();
   }
-
   // LANGKAH 2: Mini-Lab Gabungan Hardware + Software (ubah aturan kode dan tekan tombol fisik).
   function renderHwSwLab(host) {
     let pressed = false;

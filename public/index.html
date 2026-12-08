@@ -1,25 +1,23 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LearningIOT | Learn IoT and simulate circuits</title>
   <meta name="description" content="Learn IoT with visual lessons and interactive ESP32 and Arduino circuits. No hardware required.">
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/layout.css">
-  <link rel="stylesheet" href="/css/components.css">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css?v=11">
+  <link rel="stylesheet" href="/css/layout.css?v=11">
+  <link rel="stylesheet" href="/css/components.css?v=11">
+  <link rel="stylesheet" href="/css/ui.css?v=11">
 </head>
 <body>
+  <div id="route-progress" class="route-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
-  <header class="site-header">
+  <header class="site-header" data-component="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="#materi" data-nav-view="materi">
-        <svg class="brand-mark" width="22" height="22" viewBox="0 0 26 26" aria-hidden="true">
-          <circle cx="6" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/>
-          <line x1="10" y1="13" x2="22" y2="13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="22" cy="13" r="2.2" fill="currentColor"/>
-        </svg>
+      <a class="brand" href="#materi" data-nav-view="materi" data-component="brand">
         <span>LearningIOT</span>
       </a>
 
@@ -44,7 +42,7 @@
     <!-- VIEW 1: MATERI DASAR (40% TEORI RINGKAS + 60% PRAKTIK LANGSUNG) -->
     <section id="view-materi" class="view-section deck-view" aria-labelledby="slide-title-heading">
       <div class="deck-topbar">
-        <p class="chapter-kicker"><span class="pin-rule" aria-hidden="true"></span><span id="slide-chapter">Langkah 1 / 6</span></p>
+        <p class="chapter-kicker"><span id="slide-chapter">Langkah 1 / 6</span></p>
         <div class="deck-topbar-right">
           <div class="deck-counter" aria-live="polite">
             <span id="slide-progress-label">1 / 6</span>
@@ -83,6 +81,10 @@
           </div>
         </div>
         <div class="sim-bar-actions">
+          <button type="button" id="btn-open-templates" class="control-btn btn-with-icon">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></svg>
+            <span>Template</span>
+          </button>
           <button type="button" id="btn-run-sim" class="control-btn primary-btn btn-with-icon">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.8L13.2 8 4 13.2V2.8z"/></svg>
             <span>Jalankan</span>
@@ -105,6 +107,7 @@
       <div class="wokwi-ide" id="wokwi-ide">
         <!-- PANEL KIRI: KODE + DIAGRAM.JSON + SERIAL -->
         <div class="ide-left">
+          <h3 class="panel-label">Kode &amp; Serial</h3>
           <div class="ide-tabs-row">
             <div class="ide-tab-group" role="group" aria-label="Tab editor">
               <button type="button" class="ide-tab" data-ide-tab="code" aria-pressed="true">sketch.ino</button>
@@ -156,6 +159,8 @@
 
         <!-- PANEL KANAN: KANVAS RANGKAIAN + DRAWER KIT ESP32 -->
         <div class="ide-right">
+          <div class="circuit-head">
+          <h3 class="panel-label">Rangkaian</h3>
           <div class="canvas-toolbar">
             <button type="button" id="btn-toggle-kit" class="mini-seg-btn primary-btn btn-with-icon" aria-expanded="false" aria-controls="kit-sidebar">
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
@@ -180,6 +185,7 @@
             <button type="button" id="btn-delete-selected" class="mini-seg-btn" disabled>Hapus</button>
             <button type="button" id="btn-clear-wires" class="mini-seg-btn">Reset Kabel</button>
             <span id="canvas-selection-info" class="canvas-inline-status" aria-live="polite"></span>
+          </div>
           </div>
 
           <div class="circuit-stage">
@@ -248,13 +254,24 @@
               <input type="range" id="slider-ldr" class="mora-range" min="0" max="100" value="60">
             </div>
 
+            <div class="control-group" id="ctrl-wifi-wrap" hidden>
+              <button type="button" id="btn-toggle-wifi" class="control-btn" aria-pressed="true">WiFi: Terhubung (10.10.0.2)</button>
+              <label for="wifi-ssid">Jaringan WiFi:
+                <select id="wifi-ssid" class="kit-search-input">
+                  <option value="Wokwi-GUEST">Wokwi-GUEST (terbuka)</option>
+                  <option value="LearningIOT-Lab">LearningIOT-Lab</option>
+                  <option value="Rumah-Kiw">Rumah-Kiw</option>
+                </select>
+              </label>
+            </div>
+
             <div class="canvas-status-strip">
-              <p id="step-explainer-text" class="step-inline-readout" aria-live="polite">Siap dijalankan di Mora.</p>
+              <p id="step-explainer-text" class="step-inline-readout" aria-live="polite">Simulasi siap dijalankan.</p>
               <div class="wire-legend" aria-label="Arti warna kabel">
-                <span class="wire-legend-item"><span class="wire-swatch" style="background:#F59E0B"></span>Out</span>
-                <span class="wire-legend-item"><span class="wire-swatch" style="background:#2DD4BF"></span>In</span>
-                <span class="wire-legend-item"><span class="wire-swatch" style="background:#EF4444"></span>+</span>
-                <span class="wire-legend-item"><span class="wire-swatch" style="background:#94A3B8"></span>GND</span>
+                <span class="wire-legend-item"><span class="wire-swatch" style="background:var(--wire-out)"></span>Out</span>
+                <span class="wire-legend-item"><span class="wire-swatch" style="background:var(--wire-in)"></span>In</span>
+                <span class="wire-legend-item"><span class="wire-swatch" style="background:var(--wire-power)"></span>+</span>
+                <span class="wire-legend-item"><span class="wire-swatch" style="background:var(--wire-gnd)"></span>GND</span>
               </div>
             </div>
           </div>
@@ -309,13 +326,21 @@
     </section>
   </main>
 
-  <footer class="site-footer" id="site-footer">
-    <div class="shell footer-inner">
-      <p>BelajarIOT · <span id="engine-status">Mora</span></p>
-      <p><a href="/assets/CREDITS.md" target="_blank" rel="noopener">Lisensi foto</a></p>
-    </div>
-  </footer>
 
+  <!-- MODAL PILIHAN TEMPLATE -->
+  <div id="template-modal" class="modal-backdrop tmpl-backdrop" role="dialog" aria-modal="true" aria-labelledby="template-modal-title" hidden>
+    <div class="modal-card tmpl-card">
+      <div class="tmpl-head">
+        <div>
+          <h3 id="template-modal-title" class="tmpl-title">Pilih template</h3>
+          <p class="muted-text">Rangkaian siap pakai. Pilih satu, lalu tekan Jalankan.</p>
+        </div>
+        <button type="button" id="btn-close-templates" class="control-btn">Tutup</button>
+      </div>
+      <div class="tmpl-filters" id="tmpl-filters" role="group" aria-label="Kategori template"></div>
+      <div class="tmpl-grid" id="tmpl-grid"></div>
+    </div>
+  </div>
   <!-- MODAL SIMPAN PROYEK -->
   <div id="save-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="save-modal-title" hidden>
     <div class="modal-card">
@@ -345,14 +370,16 @@
     </div>
   </div>
 
-  <script defer src="/js/english.js"></script>
-  <script defer src="/js/language.js"></script>
-  <script defer src="/js/mora-ui.js"></script>
-  <script defer src="/js/deck.js"></script>
-  <script defer src="/js/wokwi-parts.js"></script>
-  <script defer src="/js/code-editor.js"></script>
-  <script defer src="/js/workbench.js"></script>
-  <script defer src="/js/community.js"></script>
-  <script defer src="/js/app.js"></script>
+  <script defer src="/js/english.js?v=11"></script>
+  <script defer src="/js/language.js?v=11"></script>
+  <script defer src="/js/ui-kit.js?v=11"></script>
+  <script defer src="/js/mora-ui.js?v=11"></script>
+  <script defer src="/js/deck.js?v=11"></script>
+  <script defer src="/js/wokwi-parts.js?v=11"></script>
+  <script defer src="/js/code-editor.js?v=11"></script>
+  <script defer src="/js/workbench.js?v=11"></script>
+  <script defer src="/js/template-picker.js?v=11"></script>
+  <script defer src="/js/community.js?v=11"></script>
+  <script defer src="/js/app.js?v=11"></script>
 </body>
 </html>

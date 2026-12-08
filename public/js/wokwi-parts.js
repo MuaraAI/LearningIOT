@@ -1,7 +1,44 @@
 // Gambar vektor top-down presisi untuk 6 varian ESP32 (detail PCB akurat), Arduino Uno R3, dan komponen simulator.
+// LED dan resistor memakai gaya lukis Wokwi (wokwi-elements, MIT (c) 2020 Uri Shaked),
+// disesuaikan ke geometri pin kanvas ini agar kabel tetap tersambung.
 
 window.WokwiParts = (function () {
   const svgText = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
+  // Kode warna resistor standar ala elemen resistor Wokwi (4 pita + emas).
+  const RESISTOR_BAND_COLORS = {
+    '-2': '#C3C7C0', '-1': '#F1D863', 0: '#000000', 1: '#8F4814',
+    2: '#FB0000', 3: '#FC9700', 4: '#FCF800', 5: '#00B800',
+    6: '#0000FF', 7: '#A803D6', 8: '#808080', 9: '#FCFCFC'
+  };
+
+  function resistorOhms(part) {
+    const m = /(\d[\d.]*)\s*([kKmM])?/.exec(part.label || '');
+    let v = m ? Number(m[1]) : NaN;
+    if (!Number.isFinite(v) || v <= 0) {
+      return 220;
+    }
+    if (m[2]) {
+      v *= m[2].toLowerCase() === 'm' ? 1000000 : 1000;
+    }
+    return v;
+  }
+
+  function resistorBands(value) {
+    let v = value;
+    let exp = 0;
+    while (v >= 100 && exp < 9) {
+      v /= 10;
+      exp += 1;
+    }
+    while (v < 10 && exp > -2) {
+      v *= 10;
+      exp -= 1;
+    }
+    const base = Math.round(v);
+    const at = (d) => RESISTOR_BAND_COLORS[d] || '#000000';
+    return [at(Math.floor(base / 10)), at(base % 10), at(exp)];
+  }
   const BOARD_CATALOG = [
     {
       id: 'ESP32',
@@ -592,6 +629,10 @@ window.WokwiParts = (function () {
     return `
       <!-- Main Black PCB -->
       <rect x="${bx}" y="${by}" width="${w}" height="${h}" rx="6" fill="#161514" stroke="#363330" stroke-width="1.5"/>
+      <circle cx="${bx + 9}" cy="${by + 9}" r="2.6" fill="#0C0C0C" stroke="#d1c479" stroke-width="1.2"/>
+      <circle cx="${bx + w - 9}" cy="${by + 9}" r="2.6" fill="#0C0C0C" stroke="#d1c479" stroke-width="1.2"/>
+      <circle cx="${bx + 9}" cy="${by + h - 9}" r="2.6" fill="#0C0C0C" stroke="#d1c479" stroke-width="1.2"/>
+      <circle cx="${bx + w - 9}" cy="${by + h - 9}" r="2.6" fill="#0C0C0C" stroke="#d1c479" stroke-width="1.2"/>
       <!-- Pin header black plastic strips -->
       <rect x="${bx + 2}" y="${by + 18}" width="8" height="${h - 32}" rx="1.5" fill="#201E1C"/>
       <rect x="${bx + w - 10}" y="${by + 18}" width="8" height="${h - 32}" rx="1.5" fill="#201E1C"/>
@@ -660,6 +701,10 @@ window.WokwiParts = (function () {
       const h = spec.h;
       boardBody = `
         <rect x="0" y="0" width="${w}" height="${h}" rx="7" fill="#1F4A5C" stroke="#366E85" stroke-width="1.8"/>
+        <circle cx="9" cy="9" r="2.6" fill="#0C0C0C" stroke="#d1c479" stroke-width="1.2"/>
+        <circle cx="139" cy="9" r="2.6" fill="#0C0C0C" stroke="#d1c479" stroke-width="1.2"/>
+        <circle cx="9" cy="211" r="2.6" fill="#0C0C0C" stroke="#d1c479" stroke-width="1.2"/>
+        <circle cx="139" cy="211" r="2.6" fill="#0C0C0C" stroke="#d1c479" stroke-width="1.2"/>
         <rect x="52" y="-6" width="42" height="24" rx="2.5" fill="#C9C5BE" stroke="#6E6A63" stroke-width="1.2"/>
         <rect x="58" y="-1" width="30" height="14" rx="1" fill="#8C8780"/>
         <rect x="106" y="4" width="22" height="26" rx="2.5" fill="#23211F" stroke="#4D4843" stroke-width="1"/>
@@ -735,49 +780,107 @@ window.WokwiParts = (function () {
     if (part.kind === 'led') {
       const isLit = state.litLeds.includes(part.id);
       const palettes = {
-        red: { off: '#8C2D25', on: '#FF3B30', glow: 'rgba(255,59,48,0.42)' },
-        amber: { off: '#8F6218', on: '#F59E0B', glow: 'rgba(245,158,11,0.42)' },
-        green: { off: '#26613A', on: '#22C55E', glow: 'rgba(34,197,94,0.42)' }
+        red: { off: '#8C2D25', on: '#FF3B30', light: '#ff8080' },
+        amber: { off: '#8F6218', on: '#F59E0B', light: '#ffcf80' },
+        green: { off: '#26613A', on: '#22C55E', light: '#80ff80' },
+        blue: { off: '#1F3A5F', on: '#3B82F6', light: '#8080ff' },
+        white: { off: '#6E6A63', on: '#F4F1EC', light: '#ffffff' },
+        yellow: { off: '#8F7A18', on: '#FACC15', light: '#ffff80' }
       };
       const pal = palettes[part.color] || palettes.red;
+      const glowId = `led-glow-${part.id}`;
+      const light = pal.light;
       body = `
-        ${isLit ? `<circle cx="30" cy="24" r="24" fill="${pal.glow}"/>` : ''}
-        <line x1="18" y1="42" x2="18" y2="66" stroke="#BDB7AE" stroke-width="3"/>
-        <line x1="42" y1="42" x2="42" y2="66" stroke="#BDB7AE" stroke-width="3"/>
-        <path d="M 14 40 L 14 22 A 16 16 0 0 1 46 22 L 46 40 Z" fill="${isLit ? pal.on : pal.off}" stroke="#1E1C1A" stroke-width="1.6"/>
-        <rect x="11" y="38" width="38" height="6" rx="2" fill="${isLit ? pal.on : pal.off}" stroke="#1E1C1A" stroke-width="1.4"/>
-        <ellipse cx="24" cy="18" rx="4" ry="6" fill="#FFFFFF" opacity="${isLit ? 0.65 : 0.25}"/>
+<defs>
+          <filter id="${glowId}" x="-0.8" y="-0.8" height="2.2" width="2.8">
+            <feGaussianBlur stdDeviation="2"/>
+          </filter>
+          <filter id="${glowId}-big" x="-0.8" y="-0.8" height="5.2" width="5.8">
+            <feGaussianBlur stdDeviation="4"/>
+          </filter>
+        </defs>
+        <rect x="16.4" y="52" width="3.2" height="14" fill="#8c8c8c"/>
+        <rect x="40.4" y="52" width="3.2" height="14" fill="#8c8c8c"/>
+        <g transform="translate(13.96,4) scale(2.258)">
+          <path d="m14.173 13.001v-5.9126c0-3.9132-3.168-7.0884-7.0855-7.0884-3.9125 0-7.0877 3.1694-7.0877 7.0884v13.649c1.4738 1.651 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8594v-1.5235c-7.4e-4 -1.1426-0.47444-2.2039-1.283-3.1061z" opacity=".3"/>
+          <path d="m14.173 13.001v-5.9126c0-3.9132-3.168-7.0884-7.0855-7.0884-3.9125 0-7.0877 3.1694-7.0877 7.0884v13.649c1.4738 1.651 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8594v-1.5235c-7.4e-4 -1.1426-0.47444-2.2039-1.283-3.1061z" fill="#e6e6e6" opacity=".5"/>
+          <path d="m14.173 13.001v3.1054c0 2.7389-3.1658 4.9651-7.0855 4.9651-3.9125 2e-5 -7.0877-2.219-7.0877-4.9651v4.6296c1.4738 1.6517 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8586l-4e-5 -1.5235c-7e-4 -1.1419-0.4744-2.2032-1.283-3.1054z" fill="#d1d1d1" opacity=".9"/>
+          <g>
+            <path d="m14.173 13.001v3.1054c0 2.7389-3.1658 4.9651-7.0855 4.9651-3.9125 2e-5 -7.0877-2.219-7.0877-4.9651v4.6296c1.4738 1.6517 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8586l-4e-5 -1.5235c-7e-4 -1.1419-0.4744-2.2032-1.283-3.1054z" opacity=".7"/>
+            <path d="m14.173 13.001v3.1054c0 2.7389-3.1658 4.9651-7.0855 4.9651-3.9125 2e-5 -7.0877-2.219-7.0877-4.9651v3.1054c1.4738 1.6502 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8586-7.4e-4 -1.1412-0.47444-2.2025-1.283-3.1047z" opacity=".25"/>
+            <ellipse cx="7.0877" cy="16.106" rx="7.087" ry="4.9608" opacity=".25"/>
+          </g>
+          <polygon points="2.2032 16.107 3.1961 16.107 3.1961 13.095 6.0156 13.095 10.012 8.8049 3.407 8.8049 2.2032 9.648" fill="#666666"/>
+          <polygon points="11.215 9.0338 7.4117 13.095 11.06 13.095 11.06 16.107 11.974 16.107 11.974 8.5241 10.778 8.5241" fill="#666666"/>
+          <path d="m14.173 13.001v-5.9126c0-3.9132-3.168-7.0884-7.0855-7.0884-3.9125 0-7.0877 3.1694-7.0877 7.0884v13.649c1.4738 1.651 4.0968 2.7526 7.0877 2.7526 4.6195 0 8.3686-2.6179 8.3686-5.8594v-1.5235c-7.4e-4 -1.1426-0.47444-2.2039-1.283-3.1061z" fill="${pal.on}" opacity="${isLit ? 0.65 : 0.22}"/>
+          <g fill="#ffffff">
+            <path d="m10.388 3.7541 1.4364-0.2736c-0.84168-1.1318-2.0822-1.9577-3.5417-2.2385l0.25416 1.0807c0.76388 0.27072 1.4068 0.78048 1.8511 1.4314z" opacity=".5"/>
+            <path d="m0.76824 19.926v1.5199c0.64872 0.5292 1.4335 0.97632 2.3076 1.3169v-1.525c-0.8784-0.33624-1.6567-0.78194-2.3076-1.3118z" opacity=".5"/>
+            <path d="m11.073 20.21c-0.2556 0.1224-0.52992 0.22968-0.80568 0.32976-0.05832 0.01944-0.11736 0.04032-0.17784 0.05832-0.56376 0.17928-1.1614 0.31896-1.795 0.39456-0.07488 0.0094-0.1512 0.01872-0.22464 0.01944-0.3204 0.03024-0.64368 0.05832-0.97056 0.05832-0.14832 0-0.30744-0.01512-0.4716-0.02376-1.2002-0.05688-2.3306-0.31464-3.2976-0.73944l-2e-5 -8.3895v-4.8254c0-1.471 0.84816-2.7295 2.0736-3.3494l-0.02232-0.05328-1.2478-1.512c-1.6697 1.003-2.79 2.8224-2.79 4.9118v11.905c-0.04968-0.04968-0.30816-0.30888-0.48024-0.52992l-0.30744 0.6876c1.4011 1.4818 3.8088 2.4617 6.5426 2.4617 1.6798 0 3.2371-0.37368 4.5115-1.0022l-0.52704-0.40896-0.01006 0.0072z" opacity=".5"/>
+          </g>
+          ${isLit ? `<g>
+            <ellipse cx="8" cy="10" rx="10" ry="10" fill="${light}" filter="url(#${glowId}-big)" opacity="0.8"/>
+            <ellipse cx="8" cy="10" rx="3" ry="3" fill="#FFFFFF" filter="url(#${glowId})" opacity="0.9"/>
+            <ellipse cx="8" cy="10" rx="2" ry="2" fill="#FFFFFF" filter="url(#${glowId})"/>
+          </g>` : ''}
+        </g>
         <text x="10" y="59" text-anchor="middle" fill="#F4F1EC" font-family="Consolas, monospace" font-size="9" font-weight="700">+</text>
         <text x="50" y="59" text-anchor="middle" fill="#D6D2CB" font-family="Consolas, monospace" font-size="9" font-weight="700">-</text>
       `;
     } else if (part.kind === 'resistor') {
+      const ohms = resistorOhms(part);
+      const bands = resistorBands(ohms);
+      const uid = String(part.id).replace(/[^a-zA-Z0-9_-]/g, '');
       body = `
-        <line x1="4" y1="18" x2="88" y2="18" stroke="#BDB7AE" stroke-width="3.5"/>
-        <rect x="18" y="8" width="56" height="20" rx="7" fill="#D2B48C" stroke="#7A5F3D" stroke-width="1.4"/>
-        <rect x="27" y="8" width="6" height="20" fill="#B8291E"/>
-        <rect x="38" y="8" width="6" height="20" fill="#B8291E"/>
-        <rect x="49" y="8" width="6" height="20" fill="#6B3E26"/>
-        <rect x="62" y="8" width="5" height="20" fill="#C9A24B"/>
+        <g transform="translate(4,9.94) scale(5.37)">
+          <defs>
+            <linearGradient id="ra-${uid}" x2="0" y1="22.332" y2="38.348" gradientTransform="matrix(.14479 0 0 .14479 -23.155 -4.0573)" gradientUnits="userSpaceOnUse" spreadMethod="reflect">
+              <stop stop-color="#323232" offset="0"/>
+              <stop stop-color="#fff" stop-opacity=".42268" offset="1"/>
+            </linearGradient>
+          </defs>
+          <rect y="1.1759" width="15.558" height=".63826" fill="#aaa"/>
+          <g stroke-width=".14479" fill="#d5b597">
+            <path id="rbody-${uid}" d="m4.6918 0c-1.0586 0-1.9185 0.67468-1.9185 1.5022 0 0.82756 0.85995 1.4978 1.9185 1.4978 0.4241 0 0.81356-0.11167 1.1312-0.29411h4.0949c0.31802 0.18313 0.71075 0.29411 1.1357 0.29411 1.0586 0 1.9185-0.67015 1.9185-1.4978 0-0.8276-0.85995-1.5022-1.9185-1.5022-0.42499 0-0.81773 0.11098-1.1357 0.29411h-4.0949c-0.31765-0.18244-0.7071-0.29411-1.1312-0.29411z"/>
+            <use href="#rbody-${uid}" fill="url(#ra-${uid})" opacity=".44886"/>
+            <rect x="4" y="0" width="1" height="3" fill="${bands[0]}" clip-path="url(#rg-${uid})"/>
+            <path d="m6 0.29411v2.4117h0.96v-2.4117z" fill="${bands[1]}"/>
+            <path d="m7.8 0.29411v2.4117h0.96v-2.4117z" fill="${bands[2]}"/>
+            <rect x="10.69" y="0" width="1" height="3" fill="#F1D863" clip-path="url(#rg-${uid})"/>
+            <clippath id="rg-${uid}">
+              <use href="#rbody-${uid}"/>
+            </clippath>
+          </g>
+        </g>
       `;
     } else if (part.kind === 'button') {
       const pressed = Boolean(state.buttonPressed[part.id]);
       labelText = part.label ? `${part.label}${pressed ? ' (ON)' : ''}` : '';
+      const plunge = pressed ? 2 : 0;
       body = `
         <line x1="4" y1="26" x2="14" y2="26" stroke="#BDB7AE" stroke-width="3.2"/>
         <line x1="54" y1="26" x2="64" y2="26" stroke="#BDB7AE" stroke-width="3.2"/>
-        <rect x="12" y="4" width="44" height="44" rx="5" fill="#2A2724" stroke="#5E5851" stroke-width="1.5"/>
-        <rect x="16" y="8" width="36" height="36" rx="3" fill="#C9C5BE"/>
-        <circle cx="34" cy="26" r="13" fill="${pressed ? '#B83B12' : '#24211F'}" stroke="#4D4843" stroke-width="1.5" class="part-button-cap" data-toggle-btn="${part.id}"/>
+        <rect x="12" y="4" width="44" height="44" rx="5" fill="#464646" stroke="#2A2724" stroke-width="1.5"/>
+        <rect x="15" y="7" width="38" height="38" rx="2" fill="#eaeaea"/>
+        <circle cx="14.5" cy="6.5" r="1.6" fill="#1b1b1b"/>
+        <circle cx="53.5" cy="6.5" r="1.6" fill="#1b1b1b"/>
+        <circle cx="14.5" cy="45.5" r="1.6" fill="#1b1b1b"/>
+        <circle cx="53.5" cy="45.5" r="1.6" fill="#1b1b1b"/>
+        <circle cx="34" cy="${26 + plunge}" r="11" fill="${pressed ? '#8E2318' : '#C0392B'}" stroke="#2f2f2f" stroke-width="0.8" class="part-button-cap" data-toggle-btn="${part.id}"/>
+        <ellipse cx="30.5" cy="${22.5 + plunge}" rx="4" ry="2.6" fill="#FFFFFF" opacity="0.45" class="part-button-cap" data-toggle-btn="${part.id}"/>
       `;
     } else if (part.kind === 'buzzer') {
       const active = state.activeBuzzers.includes(part.id);
       labelText = part.label ? `${part.label}${active ? ' (BIP!)' : ''}` : '';
       body = `
         ${active ? '<circle cx="34" cy="30" r="32" fill="none" stroke="#E86032" stroke-width="2" stroke-dasharray="5 4"/>' : ''}
-        <line x1="22" y1="54" x2="22" y2="66" stroke="#BDB7AE" stroke-width="3"/>
-        <line x1="46" y1="54" x2="46" y2="66" stroke="#BDB7AE" stroke-width="3"/>
-        <circle cx="34" cy="30" r="26" fill="#23201E" stroke="${active ? '#E86032' : '#57524C'}" stroke-width="2"/>
-        <circle cx="34" cy="30" r="7" fill="#0E0D0C" stroke="#7A736B" stroke-width="1.5"/>
+        ${active ? '<g transform="translate(50,0) scale(1.3)" fill="#E8E4DD"><path d="M8 0c-5 0-6 1-6 1v4.09c-.15-.05-.33-.09-.5-.09-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5v-3.97c.73-.23 1.99-.44 4-.5v2.06c-.15-.05-.33-.09-.5-.09-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5v-5.5z"/></g>' : ''}
+        <line x1="22" y1="48" x2="22" y2="66" stroke="#f00" stroke-width="2.4"/>
+        <line x1="46" y1="48" x2="46" y2="66" stroke="#111111" stroke-width="2.4"/>
+        <ellipse cx="34" cy="30" rx="21" ry="21" fill="#1a1a1a" stroke="${active ? '#E86032' : '#57524C'}" stroke-width="2"/>
+        <circle cx="34" cy="30" r="16.5" fill="none" stroke="#000000" stroke-width="0.9"/>
+        <circle cx="34" cy="30" r="11" fill="none" stroke="#000000" stroke-width="0.9"/>
+        <circle cx="34" cy="30" r="3.5" fill="#cccccc"/>
         <text x="20" y="21" fill="#E6E1D9" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700">+</text>
       `;
     } else if (part.kind === 'dht22') {
@@ -785,12 +888,9 @@ window.WokwiParts = (function () {
         <line x1="14" y1="70" x2="14" y2="84" stroke="#BDB7AE" stroke-width="2.8"/>
         <line x1="38" y1="70" x2="38" y2="84" stroke="#BDB7AE" stroke-width="2.8"/>
         <line x1="62" y1="70" x2="62" y2="84" stroke="#BDB7AE" stroke-width="2.8"/>
-        <rect x="8" y="6" width="60" height="64" rx="5" fill="#F2EFEA" stroke="#8C857B" stroke-width="1.6"/>
-        <g fill="#524C45" opacity="0.72">
-          <rect x="16" y="14" width="12" height="7" rx="1"/><rect x="32" y="14" width="12" height="7" rx="1"/><rect x="48" y="14" width="12" height="7" rx="1"/>
-          <rect x="16" y="26" width="12" height="7" rx="1"/><rect x="32" y="26" width="12" height="7" rx="1"/><rect x="48" y="26" width="12" height="7" rx="1"/>
-        </g>
-        <text x="38" y="54" text-anchor="middle" fill="#B83B12" font-family="Consolas, monospace" font-size="11" font-weight="700">${state.tempC} C</text>
+        <rect x="8" y="6" width="60" height="64" rx="8" fill="#f2f2f2" stroke="#1a1a1a" stroke-width="1.2"/>
+        <text x="38" y="32" text-anchor="middle" fill="#000000" font-family="sans-serif" font-size="11" font-weight="700">DHT22</text>
+        <text x="38" y="56" text-anchor="middle" fill="#B83B12" font-family="Consolas, monospace" font-size="11" font-weight="700">${state.tempC} C</text>
       `;
     } else if (part.kind === 'hc-sr04') {
       body = `
@@ -798,11 +898,24 @@ window.WokwiParts = (function () {
         <line x1="47" y1="58" x2="47" y2="72" stroke="#BDB7AE" stroke-width="2.6"/>
         <line x1="71" y1="58" x2="71" y2="72" stroke="#BDB7AE" stroke-width="2.6"/>
         <line x1="95" y1="58" x2="95" y2="72" stroke="#BDB7AE" stroke-width="2.6"/>
-        <rect x="6" y="6" width="106" height="54" rx="5" fill="#2A4659" stroke="#4D6E85" stroke-width="1.6"/>
-        <circle cx="32" cy="33" r="18" fill="#C9C5BE" stroke="#59544E" stroke-width="1.5"/>
-        <circle cx="32" cy="33" r="12" fill="#3B3835"/>
-        <circle cx="86" cy="33" r="18" fill="#C9C5BE" stroke="#59544E" stroke-width="1.5"/>
-        <circle cx="86" cy="33" r="12" fill="#3B3835"/>
+        <rect x="6" y="6" width="106" height="54" rx="5" fill="#456f93" stroke="#355A7C" stroke-width="1.6"/>
+        <defs>
+          <radialGradient id="hs-eye-${part.id}" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#777777"/>
+            <stop offset="1" stop-color="#b9b9b9"/>
+          </radialGradient>
+          <pattern id="hs-mesh-${part.id}" width="2" height="2" patternUnits="userSpaceOnUse">
+            <path d="M0 0h1v1H0zM1 1h1v1H1z" fill="#555555"/>
+          </pattern>
+        </defs>
+        <circle cx="32" cy="33" r="18" fill="#dcdcdc" stroke="#424242" stroke-width="0.8"/>
+        <circle cx="32" cy="33" r="15" fill="#777777"/>
+        <circle cx="32" cy="33" r="15" fill="url(#hs-mesh-${part.id})" opacity="0.35"/>
+        <circle cx="32" cy="33" r="9" fill="url(#hs-eye-${part.id})"/>
+        <circle cx="86" cy="33" r="18" fill="#dcdcdc" stroke="#424242" stroke-width="0.8"/>
+        <circle cx="86" cy="33" r="15" fill="#777777"/>
+        <circle cx="86" cy="33" r="15" fill="url(#hs-mesh-${part.id})" opacity="0.35"/>
+        <circle cx="86" cy="33" r="9" fill="url(#hs-eye-${part.id})"/>
         <text x="59" y="36" text-anchor="middle" fill="#F4F1EC" font-family="Consolas, monospace" font-size="9.5" font-weight="700">${state.distanceCm}cm</text>
       `;
     } else if (part.kind === 'pot') {
@@ -812,8 +925,13 @@ window.WokwiParts = (function () {
         <line x1="12" y1="56" x2="12" y2="70" stroke="#BDB7AE" stroke-width="2.8"/>
         <line x1="36" y1="56" x2="36" y2="70" stroke="#BDB7AE" stroke-width="2.8"/>
         <line x1="60" y1="56" x2="60" y2="70" stroke="#BDB7AE" stroke-width="2.8"/>
-        <rect x="8" y="6" width="56" height="52" rx="6" fill="#2F4554" stroke="#526E82" stroke-width="1.4"/>
-        <circle cx="36" cy="32" r="18" fill="#D5D0C8" stroke="#4A4540" stroke-width="1.6"/>
+        <rect x="8" y="6" width="56" height="52" rx="6" fill="#045881" stroke="#034A6E" stroke-width="1.4"/>
+        <rect x="14" y="12" width="44" height="8" rx="1" fill="#ccdae3"/>
+        <text x="19" y="59" fill="#FFFFFF" font-size="5.5" font-family="sans-serif">GND</text>
+        <text x="32" y="59" fill="#FFFFFF" font-size="5.5" font-family="sans-serif">SIG</text>
+        <text x="44" y="59" fill="#FFFFFF" font-size="5.5" font-family="sans-serif">VCC</text>
+        <circle cx="36" cy="32" r="18" fill="#e4e8eb" stroke="#4A4540" stroke-width="1.2"/>
+        <circle cx="36" cy="32" r="13" fill="#c3c2c3"/>
         <g transform="rotate(${angle} 36 32)">
           <line x1="36" y1="32" x2="36" y2="17" stroke="#B83B12" stroke-width="3" stroke-linecap="round"/>
         </g>
@@ -826,13 +944,23 @@ window.WokwiParts = (function () {
       const mixFill = anyOn
         ? `rgb(${rOn ? 245 : 40}, ${gOn ? 210 : 40}, ${bOn ? 250 : 45})`
         : '#D5D0C8';
+      const glowId = `rgb-glow-${part.id}`;
       body = `
-        ${anyOn ? `<circle cx="33" cy="24" r="24" fill="${mixFill}" opacity="0.38"/>` : ''}
-        <line x1="15" y1="42" x2="15" y2="66" stroke="#BDB7AE" stroke-width="2.5"/>
-        <line x1="27" y1="42" x2="27" y2="66" stroke="#BDB7AE" stroke-width="2.5"/>
-        <line x1="39" y1="42" x2="39" y2="66" stroke="#BDB7AE" stroke-width="2.5"/>
-        <line x1="51" y1="42" x2="51" y2="66" stroke="#BDB7AE" stroke-width="2.5"/>
-        <path d="M 16 40 L 16 22 A 17 17 0 0 1 50 22 L 50 40 Z" fill="${mixFill}" stroke="#3A3632" stroke-width="1.6"/>
+        <defs>
+          <filter id="${glowId}" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="5"/>
+          </filter>
+        </defs>
+        ${anyOn ? `<ellipse cx="33" cy="22" rx="24" ry="17" fill="${mixFill}" opacity="0.38" filter="url(#${glowId})"/>
+        <ellipse cx="33" cy="22" rx="9" ry="7" fill="#FFFFFF" opacity="0.85" filter="url(#${glowId})"/>` : ''}
+        <line x1="15" y1="42" x2="15" y2="66" stroke="#8c8c8c" stroke-width="2.2"/>
+        <line x1="27" y1="42" x2="27" y2="66" stroke="#8c8c8c" stroke-width="2.2"/>
+        <line x1="39" y1="42" x2="39" y2="66" stroke="#8c8c8c" stroke-width="2.2"/>
+        <line x1="51" y1="42" x2="51" y2="66" stroke="#8c8c8c" stroke-width="2.2"/>
+        <path d="M 16 40 L 16 22 A 17 17 0 0 1 50 22 L 50 40 Z" fill="#1E1C1A" opacity="0.35"/>
+        <path d="M 16 40 L 16 22 A 17 17 0 0 1 50 22 L 50 40 Z" fill="${mixFill}" opacity="0.9"/>
+        <path d="M 16 40 L 16 32 A 17 17 0 0 1 23 19 L 23 40 Z" fill="#FFFFFF" opacity="0.2"/>
+        <ellipse cx="27" cy="18" rx="4" ry="6" fill="#FFFFFF" opacity="0.5"/>
         <rect x="12" y="38" width="42" height="6" rx="2" fill="${mixFill}" stroke="#3A3632" stroke-width="1.3"/>
       `;
     } else if (part.kind === 'switch') {
@@ -841,9 +969,14 @@ window.WokwiParts = (function () {
       body = `
         <line x1="6" y1="22" x2="14" y2="22" stroke="#BDB7AE" stroke-width="3"/>
         <line x1="58" y1="22" x2="66" y2="22" stroke="#BDB7AE" stroke-width="3"/>
-        <rect x="12" y="6" width="48" height="32" rx="5" fill="#2A2724" stroke="#5E5851" stroke-width="1.5"/>
-        <rect x="18" y="14" width="36" height="16" rx="8" fill="#161514" stroke="#4D4843" stroke-width="1"/>
-        <rect x="${on ? 35 : 20}" y="15" width="17" height="14" rx="6" fill="${on ? '#E85D2F' : '#A6A098'}" class="part-button-cap" data-toggle-btn="${part.id}"/>
+        <rect x="12" y="6" width="48" height="32" rx="4" fill="#464646" stroke="#2A2724" stroke-width="1.2"/>
+        <rect x="17" y="13" width="38" height="18" rx="2" fill="#161514"/>
+        <rect x="19" y="27" width="4" height="6" fill="#8c8c8c"/>
+        <rect x="49" y="27" width="4" height="6" fill="#8c8c8c"/>
+        <rect x="${on ? 37 : 20}" y="15" width="15" height="14" rx="2" fill="${on ? '#E85D2F' : '#D5D0C8'}" stroke="#2f2f2f" stroke-width="0.8" class="part-button-cap" data-toggle-btn="${part.id}"/>
+        <line x1="${on ? 40 : 23}" y1="18" x2="${on ? 40 : 23}" y2="26" stroke="#2f2f2f" stroke-width="1" opacity="0.6" class="part-button-cap" data-toggle-btn="${part.id}"/>
+        <line x1="${on ? 44 : 27}" y1="18" x2="${on ? 44 : 27}" y2="26" stroke="#2f2f2f" stroke-width="1" opacity="0.6" class="part-button-cap" data-toggle-btn="${part.id}"/>
+        <line x1="${on ? 48 : 31}" y1="18" x2="${on ? 48 : 31}" y2="26" stroke="#2f2f2f" stroke-width="1" opacity="0.6" class="part-button-cap" data-toggle-btn="${part.id}"/>
       `;
     } else if (part.kind === 'servo') {
       const deg = state.servoAngle || 0;
@@ -853,11 +986,14 @@ window.WokwiParts = (function () {
         <line x1="44" y1="64" x2="44" y2="80" stroke="#EF4444" stroke-width="2.6"/>
         <line x1="68" y1="64" x2="68" y2="80" stroke="#F59E0B" stroke-width="2.6"/>
         <rect x="10" y="14" width="68" height="50" rx="4" fill="#1E4A7A" stroke="#3B72B0" stroke-width="1.6"/>
-        <rect x="2" y="24" width="84" height="10" rx="2" fill="#1E4A7A" stroke="#3B72B0" stroke-width="1"/>
+        <rect x="2" y="24" width="84" height="12" rx="2" fill="#4d4d4d" stroke="#2b2b2b" stroke-width="1"/>
+        <circle cx="9" cy="30" r="2.6" fill="#222222"/>
+        <circle cx="79" cy="30" r="2.6" fill="#222222"/>
         <circle cx="34" cy="39" r="14" fill="#16375C" stroke="#5C8EC4" stroke-width="1.4"/>
+        <circle cx="34" cy="39" r="9" fill="none" stroke="#0F0F0F" stroke-width="1.2"/>
         <g transform="rotate(${deg - 90} 34 39)">
-          <rect x="30" y="12" width="8" height="32" rx="4" fill="#F2EFEA" stroke="#6B655E" stroke-width="1.2"/>
-          <circle cx="34" cy="39" r="4" fill="#B83B12"/>
+          <rect x="29" y="10" width="10" height="34" rx="5" fill="#F2EFEA" stroke="#6B655E" stroke-width="1.2"/>
+          <circle cx="34" cy="39" r="4.5" fill="#B83B12" stroke="#5E1309" stroke-width="1"/>
         </g>
       `;
     } else if (part.kind === 'oled') {
@@ -867,7 +1003,11 @@ window.WokwiParts = (function () {
         <line x1="42" y1="70" x2="42" y2="84" stroke="#BDB7AE" stroke-width="2.6"/>
         <line x1="66" y1="70" x2="66" y2="84" stroke="#BDB7AE" stroke-width="2.6"/>
         <line x1="90" y1="70" x2="90" y2="84" stroke="#BDB7AE" stroke-width="2.6"/>
-        <rect x="4" y="6" width="100" height="66" rx="5" fill="#1F3B57" stroke="#3D638A" stroke-width="1.5"/>
+        <rect x="4" y="6" width="100" height="66" rx="6" fill="#025CAF" stroke="#013A6B" stroke-width="1.5"/>
+        <circle cx="11" cy="13" r="2.6" fill="#BE9B72"/>
+        <circle cx="97" cy="13" r="2.6" fill="#BE9B72"/>
+        <circle cx="11" cy="65" r="2.6" fill="#BE9B72"/>
+        <circle cx="97" cy="65" r="2.6" fill="#BE9B72"/>
         <rect x="10" y="14" width="88" height="46" rx="2" fill="#0A1017" stroke="#2D4359" stroke-width="1.2"/>
         <text x="54" y="32" text-anchor="middle" fill="#67E8F9" font-family="Consolas, monospace" font-size="8.2">OLED 128x64</text>
         <text x="54" y="48" text-anchor="middle" fill="#F4F1EC" font-family="Consolas, monospace" font-size="9.5" font-weight="700">${svgText(txt)}</text>
@@ -881,6 +1021,8 @@ window.WokwiParts = (function () {
         <rect x="6" y="6" width="76" height="56" rx="4" fill="#234733" stroke="#3E7557" stroke-width="1.5"/>
         <rect x="14" y="12" width="40" height="40" rx="3" fill="#1D4ED8" stroke="#60A5FA" stroke-width="1.2"/>
         <rect x="58" y="14" width="18" height="36" rx="2" fill="#22C55E" stroke="#15803D" stroke-width="1"/>
+        <text x="34" y="26" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="5.5" font-weight="700">SRD-05VDC</text>
+        <text x="34" y="33" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="5" opacity="0.85">10A 250VAC</text>
         <circle cx="34" cy="24" r="4" fill="${active ? '#FF3B30' : '#4A4540'}"/>
         <text x="34" y="44" text-anchor="middle" fill="#E6E1D9" font-family="Consolas, monospace" font-size="8.2">${active ? 'ON' : 'OFF'}</text>
       `;
@@ -891,9 +1033,12 @@ window.WokwiParts = (function () {
         <line x1="16" y1="62" x2="16" y2="76" stroke="#BDB7AE" stroke-width="2.6"/>
         <line x1="40" y1="62" x2="40" y2="76" stroke="#BDB7AE" stroke-width="2.6"/>
         <line x1="64" y1="62" x2="64" y2="76" stroke="#BDB7AE" stroke-width="2.6"/>
-        <rect x="8" y="6" width="64" height="58" rx="5" fill="#234733" stroke="${motion ? '#E85D2F' : '#3E7557'}" stroke-width="1.8"/>
+        <rect x="8" y="6" width="64" height="58" rx="5" fill="#253674" stroke="${motion ? '#E85D2F' : '#3E4E89'}" stroke-width="1.8"/>
+        <rect x="12" y="10" width="56" height="50" rx="3" fill="none" stroke="#FFFFFF" stroke-width="0.6" opacity="0.35"/>
         <circle cx="40" cy="35" r="22" fill="#F2EFEA" stroke="#B6AEA2" stroke-width="1.5" class="part-pir-dome" data-toggle-pir="1"/>
-        <circle cx="40" cy="35" r="13" fill="none" stroke="#CFC7BC" stroke-width="1.2" pointer-events="none"/>
+        <circle cx="40" cy="35" r="16" fill="none" stroke="#D8D2C8" stroke-width="1" pointer-events="none"/>
+        <circle cx="40" cy="35" r="10" fill="none" stroke="#D8D2C8" stroke-width="1" pointer-events="none"/>
+        <path d="M 40 13 V 57 M 18 35 H 62 M 24 19 L 56 51 M 56 19 L 24 51" stroke="#D8D2C8" stroke-width="0.8" pointer-events="none"/>
         <circle cx="40" cy="35" r="5" fill="${motion ? '#E85D2F' : '#BDB6AC'}" pointer-events="none"/>
       `;
     } else if (part.kind === 'ldr') {
@@ -955,18 +1100,18 @@ window.WokwiParts = (function () {
           return `<rect class="${cls}" x="${h.x - 2.5}" y="${h.y - 2.5}" width="5" height="5" rx="0.8" data-pin-id="${pid}" data-bb-net="${part.id}:${h.strip}" role="button" tabindex="-1" aria-label="Lubang ${pid}"/>`;
         }).join('');
         body = `
-          <rect x="2" y="2" width="${bw - 4}" height="${bh - 4}" rx="8" fill="#EAE4DA" stroke="#ABA49A" stroke-width="1.8"/>
-          <rect x="8" y="8" width="${bw - 16}" height="${bh - 16}" rx="5" fill="#FAF8F4" stroke="#DED8CE" stroke-width="1"/>
+          <rect x="2" y="2" width="${bw - 4}" height="${bh - 4}" rx="8" fill="#EDEAE2" stroke="#C4BDB0" stroke-width="1.8"/>
+          <rect x="8" y="8" width="${bw - 16}" height="${bh - 16}" rx="5" fill="#FFFFFF" stroke="#E2DDD3" stroke-width="1"/>
           <!-- Jalur daya atas (+ merah, - biru) -->
-          <line x1="22" y1="11" x2="${bw - 22}" y2="11" stroke="#DC2626" stroke-width="1.5"/>
-          <line x1="22" y1="36" x2="${bw - 22}" y2="36" stroke="#2563EB" stroke-width="1.5"/>
+          <line x1="22" y1="11" x2="${bw - 22}" y2="11" stroke="#DC2626" stroke-width="2.6"/>
+          <line x1="22" y1="36" x2="${bw - 22}" y2="36" stroke="#2563EB" stroke-width="2.6"/>
           <text x="14" y="21" text-anchor="middle" fill="#B91C1C" font-family="Consolas, monospace" font-size="9" font-weight="700">+</text>
           <text x="${rightLabelX}" y="21" text-anchor="middle" fill="#B91C1C" font-family="Consolas, monospace" font-size="9" font-weight="700">+</text>
           <text x="14" y="33" text-anchor="middle" fill="#1D4ED8" font-family="Consolas, monospace" font-size="10" font-weight="700">-</text>
           <text x="${rightLabelX}" y="33" text-anchor="middle" fill="#1D4ED8" font-family="Consolas, monospace" font-size="10" font-weight="700">-</text>
           <!-- Jalur daya bawah (+ merah, - biru) -->
-          <line x1="22" y1="191" x2="${bw - 22}" y2="191" stroke="#DC2626" stroke-width="1.5"/>
-          <line x1="22" y1="217" x2="${bw - 22}" y2="217" stroke="#2563EB" stroke-width="1.5"/>
+          <line x1="22" y1="191" x2="${bw - 22}" y2="191" stroke="#DC2626" stroke-width="2.6"/>
+          <line x1="22" y1="217" x2="${bw - 22}" y2="217" stroke="#2563EB" stroke-width="2.6"/>
           <text x="14" y="201" text-anchor="middle" fill="#B91C1C" font-family="Consolas, monospace" font-size="9" font-weight="700">+</text>
           <text x="${rightLabelX}" y="201" text-anchor="middle" fill="#B91C1C" font-family="Consolas, monospace" font-size="9" font-weight="700">+</text>
           <text x="14" y="213" text-anchor="middle" fill="#1D4ED8" font-family="Consolas, monospace" font-size="10" font-weight="700">-</text>

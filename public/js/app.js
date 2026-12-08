@@ -24,15 +24,29 @@
     return Response.json(project, { status: 201 });
   }
 
-  function escapeHtml(text) {
-    return String(text)
-      .replaceAll('&', '&amp;')
-      .replaceAll('<', '&lt;')
-      .replaceAll('>', '&gt;')
-      .replaceAll('"', '&quot;');
+  const escapeHtml = (window.UiKit && window.UiKit.escapeHtml) || ((text) => String(text)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;'));
+
+  let loadStartedAt = 0;
+  let loadTimer = 0;
+
+  function beginLoad() {
+    loadStartedAt = performance.now();
+    document.body.classList.add('is-loading');
+  }
+
+  function endLoad() {
+    const wait = Math.max(0, 320 - (performance.now() - loadStartedAt));
+    clearTimeout(loadTimer);
+    loadTimer = setTimeout(() => document.body.classList.remove('is-loading'), wait);
   }
 
   function switchView(viewName, loadCommunity = true) {
+    if (window.UiKit) window.UiKit.syncHeader(viewName);
+    beginLoad();
     const views = ['materi', 'simulator', 'komponen', 'koleksi'];
     views.forEach((v) => {
       const sec = document.getElementById(`view-${v}`);
@@ -52,6 +66,20 @@
       refreshSavedProjects();
       if (loadCommunity) window.LearningCommunity.load();
     }
+    if (viewName === 'simulator') {
+      if (window.BelajarWorkbench && window.BelajarWorkbench.syncView) {
+        window.BelajarWorkbench.syncView();
+      }
+    }
+    if (viewName === 'simulator' && !sessionStorage.getItem('learningiot-template-seen')) {
+      sessionStorage.setItem('learningiot-template-seen', '1');
+      setTimeout(() => {
+        if (window.TemplatePicker) {
+          window.TemplatePicker.openIfReady(document.getElementById('btn-open-templates'));
+        }
+      }, 240);
+    }
+    endLoad();
   }
 
   function renderBoardGallery() {
@@ -338,7 +366,7 @@
         </figure>
       </div>
       <div>
-        <p class="chapter-kicker"><span class="pin-rule" aria-hidden="true"></span>${escapeHtml(active.category)}</p>
+        <p class="chapter-kicker">${escapeHtml(active.category)}</p>
         <h3 class="slide-title">${escapeHtml(active.name)}</h3>
         <p class="slide-subtitle">${escapeHtml(active.simple_role)}</p>
         <dl class="detail-specs">
@@ -397,9 +425,13 @@
     setupThemeAndMotion();
     document.body.classList.add('is-deck-view');
 
-    document.querySelectorAll('.nav-tab').forEach((btn) => {
-      btn.addEventListener('click', () => switchView(btn.dataset.view));
-    });
+    const navHost = document.querySelector('.primary-nav');
+    if (navHost) {
+      navHost.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('.nav-tab');
+        if (btn && btn.dataset.view) switchView(btn.dataset.view);
+      });
+    }
     document.querySelectorAll('[data-nav-view]').forEach((link) => {
       link.addEventListener('click', (ev) => {
         ev.preventDefault();
@@ -416,6 +448,8 @@
 
     const statusBanner = document.getElementById('global-status');
 
+    beginLoad();
+
     try {
       const [healthRes, slidesRes, compRes, projRes, savedRes] = await Promise.all([
         fetch('/api/health'),
@@ -426,7 +460,7 @@
       ]);
 
       if (!healthRes.ok || !slidesRes.ok || !compRes.ok || !projRes.ok) {
-        throw new Error('Salah satu endpoint server Mora mengembalikan status gagal.');
+        throw new Error('Server gagal memuat data.');
       }
 
       const health = await healthRes.json();
@@ -435,24 +469,27 @@
       const projectList = await projRes.json();
       const savedData = savedRes.ok ? await savedRes.json() : { projects: [] };
 
-      document.getElementById('engine-status').textContent = health.runtime || 'Mora Server';
+      window.UiKit ? window.UiKit.setEngineStatus(health.runtime) : ((el) => { if (el) el.textContent = health.runtime || 'Laravel Rust'; })(document.getElementById('engine-status'));
       components = compCatalog.items || [];
       savedProjects = savedData.projects || [];
       renderCatalog();
       renderSavedProjects();
 
       window.BelajarWorkbench.init(projectList.projects || []);
+      window.TemplatePicker.init(projectList.projects || []);
       window.BelajarDeck.init(slideDeck.slides || [], (projectId) => {
         switchView('simulator');
         window.BelajarWorkbench.selectProject(projectId);
       });
       window.LearningCommunity.openLinked();
+      endLoad();
     } catch (err) {
       statusBanner.hidden = false;
       statusBanner.className = 'status-banner alert-error';
       statusBanner.textContent = 'Gagal memuat materi. Coba muat ulang halaman.';
       document.getElementById('slides-loading').innerHTML =
-        '<p>Materi tidak dapat dimuat karena server Mora belum merespons.</p>';
+        '<p>Materi belum bisa dimuat. Muat ulang halaman untuk mencoba lagi.</p>';
+      endLoad();
     }
   }
 

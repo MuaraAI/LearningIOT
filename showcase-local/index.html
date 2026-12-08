@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pulau IoT · BelajarIOT</title><link rel="icon" href="./iot.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css"><script type="module" src="./main.js"></script></head>
+<body>
+<main id="map" aria-label="Peta belajar IoT">
+<canvas aria-label="Pulau isometrik dengan tujuh pos belajar IoT" role="img"></canvas>
+<div id="pins"></div>
+<p id="status" role="status">Memuat peta pulau…</p>
+</main>
+<header>
+<div class="brand"><img src="./iot.svg" width="44" height="44" alt=""><div><h1>Pulau IoT</h1><p>Jalur belajar pemula</p></div></div>
+<div class="transport" aria-label="Kontrol kamera">
+<button id="play" aria-label="Mulai tur pulau" aria-pressed="false" title="Mulai tur pulau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></svg></button>
+<button id="turn" aria-label="Putar pulau" title="Putar pulau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M5 10a8 8 0 1 1 1 8"/></svg></button>
+</div>
+<button id="browse" aria-label="Buka jalur belajar" aria-haspopup="dialog"><span>Progres</span><strong id="more">0 / 7 pos</strong></button>
+</header>
+<footer>
+<section class="trail" aria-labelledby="trail-title"><div><p id="trail-pos"></p><h2 id="trail-title">Dari nol ke proyek IoT</h2></div><button class="primary" id="resume">Mulai belajar</button></section>
+<nav aria-label="Kontrol peta" class="dock">
+<button id="home" aria-label="Atur ulang peta" title="Atur ulang peta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 2l9 7.5V22H3ZM9 22V12h6v10"/></svg></button>
+<button id="layers" aria-label="Buka daftar pos" title="Buka daftar pos" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5-10-5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg></button>
+<button id="theme" aria-label="Pakai tema terang" title="Pakai tema terang" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 15.5A10 10 0 0 1 8.5 2.3a10.1 10.1 0 1 0 13.2 13.2Z" fill="currentColor" stroke="none"/></svg></button>
+</nav></footer>
+<dialog id="directory" aria-labelledby="directory-title"><div class="directory-head"><h2 id="directory-title">Jalur belajar</h2><form method="dialog"><button aria-label="Tutup daftar pos">×</button></form></div><ol id="lesson-list"></ol></dialog>
+<dialog id="lesson" aria-labelledby="lesson-title"><div class="directory-head"><p id="lesson-meta"></p><form method="dialog"><button aria-label="Tutup pelajaran">×</button></form></div><article id="lesson-body"></article></dialog>
+<noscript>Aktifkan JavaScript untuk membuka peta dan latihan.</noscript>
+</body>
+</html>

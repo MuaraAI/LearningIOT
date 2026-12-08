@@ -1,0 +1,1175 @@
+{
+  "count": 16,
+  "projects": [
+    {
+      "board": "ESP32",
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(2, OUTPUT);\n  Serial.println(\"ESP32 siap menyalakan LED!\");\n}\n\nvoid loop() {\n  digitalWrite(2, HIGH);\n  Serial.println(\"LED 1 MENYALA\");\n  delay(800);\n  digitalWrite(2, LOW);\n  Serial.println(\"LED 1 PADAM\");\n  delay(800);\n}",
+      "hints": [
+        {
+          "line": 3,
+          "meaning": "Atur pin D2 sebagai OUTPUT agar bisa mengalirkan listrik 3.3V."
+        },
+        {
+          "line": 8,
+          "meaning": "Kirim HIGH ke D2: listrik lewat Resistor 220 Ohm lalu menyalakan LED 1."
+        },
+        {
+          "line": 11,
+          "meaning": "Kirim LOW ke D2 agar LED 1 padam."
+        }
+      ],
+      "id": "blink",
+      "level": "Dasar",
+      "parts": [
+        {
+          "color": "standard",
+          "id": "bb1",
+          "kind": "breadboard",
+          "label": "Breadboard",
+          "x": 248,
+          "y": 120
+        },
+        {
+          "color": "standard",
+          "id": "res1",
+          "kind": "resistor",
+          "label": "Resistor 220",
+          "x": 330,
+          "y": 180
+        },
+        {
+          "color": "red",
+          "id": "led1",
+          "kind": "led",
+          "label": "LED 1",
+          "x": 400,
+          "y": 120
+        }
+      ],
+      "summary": "Sambungkan pin D2 ke Resistor 220 Ohm dan LED yang tertancap di Breadboard lalu pulang lewat rel biru (-) ke GND.",
+      "title": "1. Lampu Kedip",
+      "wires": [
+        {
+          "color": "signal",
+          "from_pin": "esp:D2",
+          "to_pin": "bb1:e6"
+        },
+        {
+          "color": "ground",
+          "from_pin": "bb1:e15",
+          "to_pin": "bb1:bn12"
+        },
+        {
+          "color": "ground",
+          "from_pin": "bb1:bn1",
+          "to_pin": "esp:GND3"
+        }
+      ],
+      "category": "Dasar",
+      "goal": "Tekan Jalankan dan lihat LED berkedip sambil Serial Monitor mencatat status."
+    },
+    {
+      "board": "ESP32",
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(2, OUTPUT);\n  pinMode(4, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(2, HIGH);\n  digitalWrite(4, LOW);\n  Serial.println(\"LED Merah NYALA, LED Kuning PADAM\");\n  delay(700);\n  digitalWrite(2, LOW);\n  digitalWrite(4, HIGH);\n  Serial.println(\"LED Merah PADAM, LED Kuning NYALA\");\n  delay(700);\n}",
+      "hints": [
+        {
+          "line": 3,
+          "meaning": "Pin D2 dan D4 sama-sama diatur menjadi OUTPUT."
+        },
+        {
+          "line": 8,
+          "meaning": "Nyalakan LED Merah di D2 sambil mematikan LED Kuning di D4."
+        },
+        {
+          "line": 12,
+          "meaning": "Tukar keadaan: LED Kuning menyala, LED Merah padam."
+        }
+      ],
+      "id": "multi-led",
+      "level": "Dasar",
+      "parts": [
+        {
+          "color": "standard",
+          "id": "res1",
+          "kind": "resistor",
+          "label": "Resistor 1",
+          "x": 280,
+          "y": 292
+        },
+        {
+          "color": "red",
+          "id": "led1",
+          "kind": "led",
+          "label": "LED Merah",
+          "x": 435,
+          "y": 210
+        },
+        {
+          "color": "standard",
+          "id": "res2",
+          "kind": "resistor",
+          "label": "Resistor 2",
+          "x": 280,
+          "y": 132
+        },
+        {
+          "color": "amber",
+          "id": "led2",
+          "kind": "led",
+          "label": "LED Kuning",
+          "x": 435,
+          "y": 52
+        }
+      ],
+      "summary": "Dua LED dipasang ke pin D2 dan D4 dengan resistor masing-masing, berkedip bergantian.",
+      "title": "2. Dua LED Bergantian",
+      "wires": [
+        {
+          "color": "signal",
+          "from_pin": "esp:D2",
+          "to_pin": "res1:1"
+        },
+        {
+          "color": "signal",
+          "from_pin": "res1:2",
+          "to_pin": "led1:A"
+        },
+        {
+          "color": "ground",
+          "from_pin": "led1:C",
+          "to_pin": "esp:GND3"
+        },
+        {
+          "color": "signal",
+          "from_pin": "esp:D4",
+          "to_pin": "res2:1"
+        },
+        {
+          "color": "signal",
+          "from_pin": "res2:2",
+          "to_pin": "led2:A"
+        },
+        {
+          "color": "ground",
+          "from_pin": "led2:C",
+          "to_pin": "esp:GND2"
+        }
+      ],
+      "category": "Dasar",
+      "goal": "Perhatikan dua LED bergantian menyala."
+    },
+    {
+      "board": "ESP32",
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(4, INPUT);\n  pinMode(2, OUTPUT);\n  Serial.println(\"Klik tombol di kanvas lalu jalankan!\");\n}\n\nvoid loop() {\n  int tombol = digitalRead(4);\n  if (tombol == HIGH) {\n    digitalWrite(2, HIGH);\n    Serial.println(\"Tombol DITEKAN -> LED NYALA\");\n  } else {\n    digitalWrite(2, LOW);\n    Serial.println(\"Tombol DILEPAS -> LED PADAM\");\n  }\n  delay(500);\n}",
+      "hints": [
+        {
+          "line": 3,
+          "meaning": "Pin D4 membaca sinyal dari tombol tekan."
+        },
+        {
+          "line": 9,
+          "meaning": "Membaca apakah tombol di kanvas sedang ditekan (HIGH) atau dilepas (LOW)."
+        }
+      ],
+      "id": "button-led",
+      "level": "Dasar",
+      "parts": [
+        {
+          "color": "standard",
+          "id": "btn1",
+          "kind": "button",
+          "label": "Tombol 1",
+          "x": 350,
+          "y": 255
+        },
+        {
+          "color": "standard",
+          "id": "res1",
+          "kind": "resistor",
+          "label": "Resistor 220",
+          "x": 355,
+          "y": 120
+        },
+        {
+          "color": "red",
+          "id": "led1",
+          "kind": "led",
+          "label": "LED 1",
+          "x": 485,
+          "y": 92
+        }
+      ],
+      "summary": "Klik langsung tombol fisik di kanvas untuk menyalakan LED lewat pin D4 dan D2.",
+      "title": "3. Sakelar Tombol",
+      "wires": [
+        {
+          "color": "input",
+          "from_pin": "esp:D4",
+          "to_pin": "btn1:1"
+        },
+        {
+          "color": "power",
+          "from_pin": "btn1:2",
+          "to_pin": "esp:3V3"
+        },
+        {
+          "color": "signal",
+          "from_pin": "esp:D2",
+          "to_pin": "res1:1"
+        },
+        {
+          "color": "signal",
+          "from_pin": "res1:2",
+          "to_pin": "led1:A"
+        },
+        {
+          "color": "ground",
+          "from_pin": "led1:C",
+          "to_pin": "esp:GND2"
+        }
+      ],
+      "category": "Input",
+      "goal": "Tekan tombol di kanvas untuk menyalakan LED."
+    },
+    {
+      "board": "ESP32",
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(2, OUTPUT);\n  pinMode(19, OUTPUT);\n}\n\nvoid loop() {\n  int jarak = readDistanceCm();\n  if (jarak < 20) {\n    digitalWrite(2, HIGH);\n    tone(19, 1000);\n    Serial.println(\"AWAS! Benda dekat (< 20 cm)\");\n  } else {\n    digitalWrite(2, LOW);\n    noTone(19);\n    Serial.println(\"Jarak aman.\");\n  }\n  delay(600);\n}",
+      "hints": [
+        {
+          "line": 8,
+          "meaning": "Mengambil jarak dari slider sensor HC-SR04."
+        },
+        {
+          "line": 11,
+          "meaning": "Membunyikan Piezo Buzzer pada pin D19."
+        }
+      ],
+      "id": "distance-alarm",
+      "level": "Menengah",
+      "parts": [
+        {
+          "color": "standard",
+          "id": "sr1",
+          "kind": "hc-sr04",
+          "label": "HC-SR04",
+          "x": 365,
+          "y": 245
+        },
+        {
+          "color": "standard",
+          "id": "bz1",
+          "kind": "buzzer",
+          "label": "Buzzer",
+          "x": 505,
+          "y": 215
+        },
+        {
+          "color": "standard",
+          "id": "res1",
+          "kind": "resistor",
+          "label": "Resistor 220",
+          "x": 355,
+          "y": 105
+        },
+        {
+          "color": "red",
+          "id": "led1",
+          "kind": "led",
+          "label": "LED Alarm",
+          "x": 495,
+          "y": 78
+        }
+      ],
+      "summary": "Sensor HC-SR04 mengukur jarak. Jika kurang dari 20 cm, Buzzer di D19 dan LED di D2 aktif.",
+      "title": "4. Alarm Jarak HC-SR04",
+      "wires": [
+        {
+          "color": "input",
+          "from_pin": "esp:D5",
+          "to_pin": "sr1:TRIG"
+        },
+        {
+          "color": "input",
+          "from_pin": "esp:D18",
+          "to_pin": "sr1:ECHO"
+        },
+        {
+          "color": "signal",
+          "from_pin": "esp:D19",
+          "to_pin": "bz1:+"
+        },
+        {
+          "color": "ground",
+          "from_pin": "bz1:-",
+          "to_pin": "esp:GND2"
+        },
+        {
+          "color": "signal",
+          "from_pin": "esp:D2",
+          "to_pin": "res1:1"
+        },
+        {
+          "color": "signal",
+          "from_pin": "res1:2",
+          "to_pin": "led1:A"
+        },
+        {
+          "color": "ground",
+          "from_pin": "led1:C",
+          "to_pin": "esp:GND2"
+        }
+      ],
+      "category": "Sensor",
+      "goal": "Geser slider Jarak di bawah 20 cm untuk memicu alarm."
+    },
+    {
+      "board": "ESP32",
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(2, OUTPUT);\n  Serial.println(\"DHT22 siap memantau suhu.\");\n}\n\nvoid loop() {\n  int suhu = readTempC();\n  if (suhu > 30) {\n    digitalWrite(2, HIGH);\n    Serial.println(\"Peringatan: Suhu panas (> 30 C)\");\n  } else {\n    digitalWrite(2, LOW);\n    Serial.println(\"Suhu normal.\");\n  }\n  delay(700);\n}",
+      "hints": [
+        {
+          "line": 8,
+          "meaning": "Membaca angka suhu dari sensor DHT22."
+        },
+        {
+          "line": 9,
+          "meaning": "Jika suhu > 30 C, nyalakan LED peringatan di pin D2."
+        }
+      ],
+      "id": "temp-monitor",
+      "level": "Menengah",
+      "parts": [
+        {
+          "color": "standard",
+          "id": "dht1",
+          "kind": "dht22",
+          "label": "DHT22",
+          "x": 375,
+          "y": 240
+        },
+        {
+          "color": "standard",
+          "id": "res1",
+          "kind": "resistor",
+          "label": "Resistor 220",
+          "x": 355,
+          "y": 110
+        },
+        {
+          "color": "red",
+          "id": "led1",
+          "kind": "led",
+          "label": "LED Panas",
+          "x": 485,
+          "y": 84
+        }
+      ],
+      "summary": "Sensor DHT22 membaca suhu ruangan. Jika di atas 30 C, LED peringatan menyala.",
+      "title": "5. Pantau Suhu DHT22",
+      "wires": [
+        {
+          "color": "input",
+          "from_pin": "esp:D15",
+          "to_pin": "dht1:DATA"
+        },
+        {
+          "color": "ground",
+          "from_pin": "dht1:GND",
+          "to_pin": "esp:GND2"
+        },
+        {
+          "color": "signal",
+          "from_pin": "esp:D2",
+          "to_pin": "res1:1"
+        },
+        {
+          "color": "signal",
+          "from_pin": "res1:2",
+          "to_pin": "led1:A"
+        },
+        {
+          "color": "ground",
+          "from_pin": "led1:C",
+          "to_pin": "esp:GND2"
+        }
+      ],
+      "category": "Sensor",
+      "goal": "Geser slider Suhu melewati batas untuk mengubah bunyi dan LED."
+    },
+    {
+      "board": "ESP32",
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(19, OUTPUT);\n  oledPrint(\"Pintu Terkunci\");\n}\n\nvoid loop() {\n  int gerak = readMotion();\n  if (gerak == HIGH) {\n    oledPrint(\"Pintu TERBUKA\");\n    servoWrite(5, 90);\n    tone(19, 1400);\n    delay(400);\n    noTone(19);\n  } else {\n    oledPrint(\"Pintu Terkunci\");\n    servoWrite(5, 0);\n    noTone(19);\n  }\n  delay(500);\n}",
+      "hints": [
+        {
+          "line": 8,
+          "meaning": "Membaca apakah sensor PIR mendeteksi gerakan di depan pintu."
+        },
+        {
+          "line": 10,
+          "meaning": "Menampilkan teks status langsung di layar OLED mini."
+        },
+        {
+          "line": 11,
+          "meaning": "Memutar lengan Servo SG90 ke sudut 90 derajat untuk membuka pintu."
+        },
+        {
+          "line": 12,
+          "meaning": "Membunyikan buzzer 1400 Hz sebagai tanda pintu terbuka."
+        }
+      ],
+      "id": "smart-door",
+      "level": "Menengah",
+      "parts": [
+        {
+          "color": "standard",
+          "id": "pir1",
+          "kind": "pir",
+          "label": "Sensor PIR",
+          "x": 280,
+          "y": 245
+        },
+        {
+          "color": "standard",
+          "id": "srv1",
+          "kind": "servo",
+          "label": "Servo SG90",
+          "x": 445,
+          "y": 230
+        },
+        {
+          "color": "standard",
+          "id": "oled1",
+          "kind": "oled",
+          "label": "OLED 0.96",
+          "x": 285,
+          "y": 42
+        },
+        {
+          "color": "standard",
+          "id": "bz1",
+          "kind": "buzzer",
+          "label": "Buzzer",
+          "x": 470,
+          "y": 74
+        }
+      ],
+      "summary": "Saat sensor PIR mendeteksi gerakan, Servo membuka 90 derajat, OLED menampilkan status, dan Buzzer berbunyi singkat.",
+      "title": "6. Pintu Otomatis (PIR + Servo + OLED)",
+      "wires": [
+        {
+          "color": "input",
+          "from_pin": "esp:D18",
+          "to_pin": "pir1:OUT"
+        },
+        {
+          "color": "ground",
+          "from_pin": "pir1:GND",
+          "to_pin": "esp:GND3"
+        },
+        {
+          "color": "signal",
+          "from_pin": "esp:D19",
+          "to_pin": "bz1:+"
+        },
+        {
+          "color": "ground",
+          "from_pin": "bz1:-",
+          "to_pin": "esp:GND3"
+        },
+        {
+          "color": "input",
+          "from_pin": "esp:D21",
+          "to_pin": "oled1:SDA"
+        },
+        {
+          "color": "input",
+          "from_pin": "esp:D22",
+          "to_pin": "oled1:SCL"
+        },
+        {
+          "color": "signal",
+          "from_pin": "esp:D5",
+          "to_pin": "srv1:SIG"
+        }
+      ],
+      "category": "Otomasi",
+      "goal": "Tekan tombol Sensor PIR untuk membuka pintu otomatis."
+    },
+    {
+      "board": "ESP32",
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(2, OUTPUT);\n  Serial.println(\"Tarik komponen dari ESP32 Kit lalu sambungkan ke pin D2 & GND.\");\n}\n\nvoid loop() {\n  digitalWrite(2, HIGH);\n  delay(600);\n  digitalWrite(2, LOW);\n  delay(600);\n}",
+      "hints": [
+        {
+          "line": 3,
+          "meaning": "Tarik LED & Resistor dari rak ESP32 Kit ke kanvas, lalu klik Auto-Kabel atau klik pin secara manual."
+        }
+      ],
+      "id": "blank",
+      "level": "Bebas",
+      "parts": [],
+      "summary": "Tarik komponen dari rak ESP32 Kit di bawah lalu lepas di kanvas, sambungkan pin, dan jalankan.",
+      "title": "7. Kanvas Kosong (Rakit Sendiri)",
+      "wires": [],
+      "category": "Bebas",
+      "goal": "Kanvas kosong: tambah komponen dari Kit ESP32 lalu rangkai sendiri."
+    },
+    {
+      "id": "traffic-light",
+      "title": "7. Lampu Lalu Lintas",
+      "level": "Dasar",
+      "category": "Dasar",
+      "board": "ESP32",
+      "summary": "Tiga LED menyala bergantian seperti lampu lalu lintas, lengkap dengan log Serial Monitor.",
+      "goal": "Tekan Jalankan lalu amati urutan merah, kuning, hijau di kanvas dan Serial Monitor.",
+      "parts": [
+        {
+          "id": "res1",
+          "kind": "resistor",
+          "label": "Resistor 220",
+          "x": 300,
+          "y": 110,
+          "color": "standard"
+        },
+        {
+          "id": "led1",
+          "kind": "led",
+          "label": "LED Merah",
+          "x": 420,
+          "y": 100,
+          "color": "red"
+        },
+        {
+          "id": "res2",
+          "kind": "resistor",
+          "label": "Resistor 220",
+          "x": 300,
+          "y": 210,
+          "color": "standard"
+        },
+        {
+          "id": "led2",
+          "kind": "led",
+          "label": "LED Kuning",
+          "x": 420,
+          "y": 200,
+          "color": "amber"
+        },
+        {
+          "id": "res3",
+          "kind": "resistor",
+          "label": "Resistor 220",
+          "x": 300,
+          "y": 310,
+          "color": "standard"
+        },
+        {
+          "id": "led3",
+          "kind": "led",
+          "label": "LED Hijau",
+          "x": 420,
+          "y": 300,
+          "color": "green"
+        }
+      ],
+      "wires": [
+        {
+          "from_pin": "esp:D2",
+          "to_pin": "res1:1",
+          "color": "signal"
+        },
+        {
+          "from_pin": "res1:2",
+          "to_pin": "led1:A",
+          "color": "signal"
+        },
+        {
+          "from_pin": "led1:C",
+          "to_pin": "esp:GND1",
+          "color": "ground"
+        },
+        {
+          "from_pin": "esp:D4",
+          "to_pin": "res2:1",
+          "color": "signal"
+        },
+        {
+          "from_pin": "res2:2",
+          "to_pin": "led2:A",
+          "color": "signal"
+        },
+        {
+          "from_pin": "led2:C",
+          "to_pin": "esp:GND2",
+          "color": "ground"
+        },
+        {
+          "from_pin": "esp:D5",
+          "to_pin": "res3:1",
+          "color": "signal"
+        },
+        {
+          "from_pin": "res3:2",
+          "to_pin": "led3:A",
+          "color": "signal"
+        },
+        {
+          "from_pin": "led3:C",
+          "to_pin": "esp:GND3",
+          "color": "ground"
+        }
+      ],
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(2, OUTPUT);\n  pinMode(4, OUTPUT);\n  pinMode(5, OUTPUT);\n  Serial.println(\"Lampu lalu lintas siap.\");\n}\n\nvoid loop() {\n  digitalWrite(2, HIGH);\n  Serial.println(\"MERAH: berhenti\");\n  delay(900);\n  digitalWrite(2, LOW);\n\n  digitalWrite(4, HIGH);\n  Serial.println(\"KUNING: bersiap\");\n  delay(600);\n  digitalWrite(4, LOW);\n\n  digitalWrite(5, HIGH);\n  Serial.println(\"HIJAU: jalan\");\n  delay(900);\n  digitalWrite(5, LOW);\n}",
+      "hints": [
+        {
+          "line": 3,
+          "meaning": "Tiga pin GPIO disiapkan sebagai output supaya bisa menyalakan LED."
+        },
+        {
+          "line": 11,
+          "meaning": "MERAH menyala lebih lama karena kendaraan harus berhenti."
+        },
+        {
+          "line": 23,
+          "meaning": "HIJAU memberi waktu kendaraan berjalan sebelum siklus diulang."
+        }
+      ]
+    },
+    {
+      "id": "oled-status",
+      "title": "8. OLED + Sensor Suhu",
+      "level": "Menengah",
+      "category": "Layar",
+      "board": "ESP32",
+      "summary": "Layar OLED menampilkan status suhu dari DHT22 dan berubah saat suhu melewati batas.",
+      "goal": "Geser slider Suhu di bawah kanvas melewati 30 C, lalu lihat teks OLED berubah.",
+      "parts": [
+        {
+          "id": "oled1",
+          "kind": "oled",
+          "label": "OLED 0.96",
+          "x": 330,
+          "y": 40,
+          "color": "standard"
+        },
+        {
+          "id": "dht1",
+          "kind": "dht22",
+          "label": "DHT22",
+          "x": 330,
+          "y": 210,
+          "color": "standard"
+        }
+      ],
+      "wires": [
+        {
+          "from_pin": "oled1:VCC",
+          "to_pin": "esp:3V3",
+          "color": "power"
+        },
+        {
+          "from_pin": "oled1:GND",
+          "to_pin": "esp:GND1",
+          "color": "ground"
+        },
+        {
+          "from_pin": "oled1:SCL",
+          "to_pin": "esp:D22",
+          "color": "input"
+        },
+        {
+          "from_pin": "oled1:SDA",
+          "to_pin": "esp:D21",
+          "color": "input"
+        },
+        {
+          "from_pin": "dht1:VCC",
+          "to_pin": "esp:3V3",
+          "color": "power"
+        },
+        {
+          "from_pin": "dht1:DATA",
+          "to_pin": "esp:D15",
+          "color": "input"
+        },
+        {
+          "from_pin": "dht1:GND",
+          "to_pin": "esp:GND2",
+          "color": "ground"
+        }
+      ],
+      "code": "void setup() {\n  Serial.begin(115200);\n  oledPrint(\"Stasiun IoT\");\n  Serial.println(\"Layar OLED siap.\");\n}\n\nvoid loop() {\n  int suhu = readTempC();\n  if (suhu >= 30) {\n    oledPrint(\"Suhu PANAS\");\n    Serial.println(\"Peringatan: suhu tinggi\");\n  } else {\n    oledPrint(\"Suhu Aman\");\n  }\n  delay(500);\n}",
+      "hints": [
+        {
+          "line": 3,
+          "meaning": "Teks pertama muncul di OLED saat alat dinyalakan."
+        },
+        {
+          "line": 8,
+          "meaning": "readTempC() membaca suhu dari DHT22."
+        },
+        {
+          "line": 9,
+          "meaning": "Batas 30 C memisahkan kondisi aman dan panas."
+        }
+      ]
+    },
+    {
+      "id": "pot-dimmer",
+      "title": "9. Potensiometer sebagai Dimmer",
+      "level": "Dasar",
+      "category": "Input",
+      "board": "ESP32",
+      "summary": "Putar potensiometer untuk menentukan kapan LED menyala terang atau redup.",
+      "goal": "Geser slider Potensiometer dan lihat LED serta Serial Monitor bereaksi pada batas 512.",
+      "parts": [
+        {
+          "id": "pot1",
+          "kind": "pot",
+          "label": "Potensiometer",
+          "x": 300,
+          "y": 90,
+          "color": "standard"
+        },
+        {
+          "id": "res1",
+          "kind": "resistor",
+          "label": "Resistor 220",
+          "x": 300,
+          "y": 250,
+          "color": "standard"
+        },
+        {
+          "id": "led1",
+          "kind": "led",
+          "label": "LED 1",
+          "x": 420,
+          "y": 240,
+          "color": "red"
+        }
+      ],
+      "wires": [
+        {
+          "from_pin": "pot1:VCC",
+          "to_pin": "esp:3V3",
+          "color": "power"
+        },
+        {
+          "from_pin": "pot1:GND",
+          "to_pin": "esp:GND1",
+          "color": "ground"
+        },
+        {
+          "from_pin": "pot1:SIG",
+          "to_pin": "esp:D34",
+          "color": "input"
+        },
+        {
+          "from_pin": "esp:D2",
+          "to_pin": "res1:1",
+          "color": "signal"
+        },
+        {
+          "from_pin": "res1:2",
+          "to_pin": "led1:A",
+          "color": "signal"
+        },
+        {
+          "from_pin": "led1:C",
+          "to_pin": "esp:GND2",
+          "color": "ground"
+        }
+      ],
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(2, OUTPUT);\n}\n\nvoid loop() {\n  int nilai = analogRead(34);\n  if (nilai >= 512) {\n    digitalWrite(2, HIGH);\n    Serial.println(\"Terang\");\n  } else {\n    digitalWrite(2, LOW);\n    Serial.println(\"Redup\");\n  }\n  delay(300);\n}",
+      "hints": [
+        {
+          "line": 7,
+          "meaning": "analogRead membaca posisi potensiometer dari 0 sampai 1023."
+        },
+        {
+          "line": 8,
+          "meaning": "Nilai 512 adalah titik tengah: di atasnya LED menyala."
+        }
+      ]
+    },
+    {
+      "id": "ldr-lamp",
+      "title": "10. Lampu Otomatis (LDR)",
+      "level": "Dasar",
+      "category": "Input",
+      "board": "ESP32",
+      "summary": "LED menyala sendiri ketika cahaya sekitar redup, seperti lampu taman otomatis.",
+      "goal": "Turunkan slider Cahaya LDR di bawah 40% dan lihat LED menyala.",
+      "parts": [
+        {
+          "id": "ldr1",
+          "kind": "ldr",
+          "label": "Sensor LDR",
+          "x": 300,
+          "y": 90,
+          "color": "standard"
+        },
+        {
+          "id": "res1",
+          "kind": "resistor",
+          "label": "Resistor 220",
+          "x": 300,
+          "y": 250,
+          "color": "standard"
+        },
+        {
+          "id": "led1",
+          "kind": "led",
+          "label": "LED Taman",
+          "x": 420,
+          "y": 240,
+          "color": "white"
+        }
+      ],
+      "wires": [
+        {
+          "from_pin": "ldr1:1",
+          "to_pin": "esp:3V3",
+          "color": "power"
+        },
+        {
+          "from_pin": "ldr1:2",
+          "to_pin": "esp:D34",
+          "color": "input"
+        },
+        {
+          "from_pin": "esp:D2",
+          "to_pin": "res1:1",
+          "color": "signal"
+        },
+        {
+          "from_pin": "res1:2",
+          "to_pin": "led1:A",
+          "color": "signal"
+        },
+        {
+          "from_pin": "led1:C",
+          "to_pin": "esp:GND2",
+          "color": "ground"
+        }
+      ],
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(2, OUTPUT);\n}\n\nvoid loop() {\n  int cahaya = readLightPct();\n  if (cahaya < 40) {\n    digitalWrite(2, HIGH);\n    Serial.println(\"Gelap: lampu menyala\");\n  } else {\n    digitalWrite(2, LOW);\n    Serial.println(\"Terang: lampu padam\");\n  }\n  delay(300);\n}",
+      "hints": [
+        {
+          "line": 7,
+          "meaning": "readLightPct memberi tingkat cahaya 0 sampai 100 persen."
+        },
+        {
+          "line": 8,
+          "meaning": "Di bawah 40 persen dianggap gelap, jadi lampu dinyalakan."
+        }
+      ]
+    },
+    {
+      "id": "pir-buzzer",
+      "title": "11. Alarm Gerak (PIR)",
+      "level": "Menengah",
+      "category": "Sensor",
+      "board": "ESP32",
+      "summary": "Buzzer berbunyi ketika sensor PIR menangkap gerakan di depannya.",
+      "goal": "Tekan tombol Sensor PIR di bawah kanvas untuk memicu gerakan.",
+      "parts": [
+        {
+          "id": "pir1",
+          "kind": "pir",
+          "label": "Sensor PIR",
+          "x": 300,
+          "y": 90,
+          "color": "standard"
+        },
+        {
+          "id": "bz1",
+          "kind": "buzzer",
+          "label": "Buzzer",
+          "x": 430,
+          "y": 90,
+          "color": "standard"
+        }
+      ],
+      "wires": [
+        {
+          "from_pin": "pir1:VCC",
+          "to_pin": "esp:3V3",
+          "color": "power"
+        },
+        {
+          "from_pin": "pir1:OUT",
+          "to_pin": "esp:D18",
+          "color": "input"
+        },
+        {
+          "from_pin": "pir1:GND",
+          "to_pin": "esp:GND1",
+          "color": "ground"
+        },
+        {
+          "from_pin": "bz1:+",
+          "to_pin": "esp:D19",
+          "color": "signal"
+        },
+        {
+          "from_pin": "bz1:-",
+          "to_pin": "esp:GND2",
+          "color": "ground"
+        }
+      ],
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(19, OUTPUT);\n}\n\nvoid loop() {\n  int gerak = readMotion();\n  if (gerak == HIGH) {\n    tone(19, 1200);\n    Serial.println(\"Gerakan terdeteksi!\");\n  } else {\n    noTone(19);\n  }\n  delay(300);\n}",
+      "hints": [
+        {
+          "line": 7,
+          "meaning": "readMotion membaca sensor PIR: HIGH berarti ada gerakan."
+        },
+        {
+          "line": 9,
+          "meaning": "tone membunyikan buzzer pada frekuensi 1200 Hz."
+        }
+      ]
+    },
+    {
+      "id": "servo-sweep",
+      "title": "12. Servo Menyapu",
+      "level": "Dasar",
+      "category": "Gerak",
+      "board": "ESP32",
+      "summary": "Lengan servo bergerak dari 0 ke 180 derajat lalu kembali, seperti gerbang otomatis.",
+      "goal": "Tekan Jalankan dan perhatikan sudut servo berubah di kanvas.",
+      "parts": [
+        {
+          "id": "srv1",
+          "kind": "servo",
+          "label": "Servo SG90",
+          "x": 340,
+          "y": 120,
+          "color": "standard"
+        }
+      ],
+      "wires": [
+        {
+          "from_pin": "srv1:VCC",
+          "to_pin": "esp:3V3",
+          "color": "power"
+        },
+        {
+          "from_pin": "srv1:GND",
+          "to_pin": "esp:GND1",
+          "color": "ground"
+        },
+        {
+          "from_pin": "srv1:SIG",
+          "to_pin": "esp:D5",
+          "color": "signal"
+        }
+      ],
+      "code": "void setup() {\n  Serial.begin(115200);\n  servoWrite(5, 0);\n  Serial.println(\"Servo siap.\");\n}\n\nvoid loop() {\n  servoWrite(5, 90);\n  delay(600);\n  servoWrite(5, 180);\n  delay(600);\n  servoWrite(5, 0);\n  delay(600);\n}",
+      "hints": [
+        {
+          "line": 3,
+          "meaning": "Servo diposisikan di 0 derajat saat mulai."
+        },
+        {
+          "line": 8,
+          "meaning": "servoWrite memberi sudut 0 sampai 180 derajat."
+        }
+      ]
+    },
+    {
+      "id": "rgb-cycle",
+      "title": "13. RGB Bergantian",
+      "level": "Dasar",
+      "category": "Output",
+      "board": "ESP32",
+      "summary": "LED RGB menyalakan kanal merah, hijau, dan biru secara bergantian.",
+      "goal": "Tekan Jalankan dan lihat kanal RGB menyala satu per satu.",
+      "parts": [
+        {
+          "id": "rgb1",
+          "kind": "rgb-led",
+          "label": "LED RGB",
+          "x": 340,
+          "y": 120,
+          "color": "standard"
+        }
+      ],
+      "wires": [
+        {
+          "from_pin": "esp:D2",
+          "to_pin": "rgb1:R",
+          "color": "signal"
+        },
+        {
+          "from_pin": "esp:D4",
+          "to_pin": "rgb1:G",
+          "color": "signal"
+        },
+        {
+          "from_pin": "esp:D5",
+          "to_pin": "rgb1:B",
+          "color": "signal"
+        },
+        {
+          "from_pin": "rgb1:GND",
+          "to_pin": "esp:GND1",
+          "color": "ground"
+        }
+      ],
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(2, OUTPUT);\n  pinMode(4, OUTPUT);\n  pinMode(5, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(2, HIGH);\n  Serial.println(\"Merah\");\n  delay(500);\n  digitalWrite(2, LOW);\n\n  digitalWrite(4, HIGH);\n  Serial.println(\"Hijau\");\n  delay(500);\n  digitalWrite(4, LOW);\n\n  digitalWrite(5, HIGH);\n  Serial.println(\"Biru\");\n  delay(500);\n  digitalWrite(5, LOW);\n}",
+      "hints": [
+        {
+          "line": 9,
+          "meaning": "Setiap kanal warna punya pin GPIO sendiri."
+        },
+        {
+          "line": 12,
+          "meaning": "Mematikan kanal sebelum menyalakan warna berikutnya."
+        }
+      ]
+    },
+    {
+      "id": "relay-switch",
+      "title": "14. Saklar Relay",
+      "level": "Menengah",
+      "category": "Otomasi",
+      "board": "ESP32",
+      "summary": "Tombol menyalakan relay yang bisa dipakai untuk lampu rumah 220V.",
+      "goal": "Tekan tombol di kanvas, lalu lihat relay aktif dan log Serial.",
+      "parts": [
+        {
+          "id": "btn1",
+          "kind": "button",
+          "label": "Tombol",
+          "x": 300,
+          "y": 90,
+          "color": "standard"
+        },
+        {
+          "id": "rl1",
+          "kind": "relay",
+          "label": "Relay 1 kanal",
+          "x": 430,
+          "y": 90,
+          "color": "standard"
+        }
+      ],
+      "wires": [
+        {
+          "from_pin": "btn1:1",
+          "to_pin": "esp:D4",
+          "color": "input"
+        },
+        {
+          "from_pin": "btn1:2",
+          "to_pin": "esp:3V3",
+          "color": "power"
+        },
+        {
+          "from_pin": "rl1:VCC",
+          "to_pin": "esp:3V3",
+          "color": "power"
+        },
+        {
+          "from_pin": "rl1:GND",
+          "to_pin": "esp:GND1",
+          "color": "ground"
+        },
+        {
+          "from_pin": "rl1:IN",
+          "to_pin": "esp:D2",
+          "color": "signal"
+        }
+      ],
+      "code": "void setup() {\n  Serial.begin(115200);\n  pinMode(4, INPUT);\n  pinMode(2, OUTPUT);\n}\n\nvoid loop() {\n  int tombol = digitalRead(4);\n  if (tombol == HIGH) {\n    digitalWrite(2, HIGH);\n    Serial.println(\"Relay ON: lampu menyala\");\n  } else {\n    digitalWrite(2, LOW);\n    Serial.println(\"Relay OFF\");\n  }\n  delay(300);\n}",
+      "hints": [
+        {
+          "line": 8,
+          "meaning": "digitalRead membaca tombol yang terhubung ke 3V3."
+        },
+        {
+          "line": 10,
+          "meaning": "Pin D2 mengaktifkan relay, bukan lampu 220V langsung."
+        }
+      ]
+    },
+    {
+      "id": "wifi-uplink",
+      "title": "15. WiFi + Kirim Suhu",
+      "level": "Menengah",
+      "category": "Otomasi",
+      "board": "ESP32",
+      "summary": "ESP32 terhubung ke WiFi ala Wokwi, membaca suhu DHT22, lalu menampilkan IP dan status kirim data.",
+      "goal": "Nyalakan saklar WiFi, tekan Jalankan, dan lihat IP serta suhu tampil di Serial Monitor dan OLED.",
+      "parts": [
+        {
+          "id": "dht1",
+          "kind": "dht22",
+          "label": "DHT22",
+          "x": 330,
+          "y": 210,
+          "color": "standard"
+        },
+        {
+          "id": "oled1",
+          "kind": "oled",
+          "label": "OLED 0.96",
+          "x": 330,
+          "y": 40,
+          "color": "standard"
+        }
+      ],
+      "wires": [
+        {
+          "from_pin": "oled1:VCC",
+          "to_pin": "esp:3V3",
+          "color": "power"
+        },
+        {
+          "from_pin": "oled1:GND",
+          "to_pin": "esp:GND1",
+          "color": "ground"
+        },
+        {
+          "from_pin": "oled1:SCL",
+          "to_pin": "esp:D22",
+          "color": "input"
+        },
+        {
+          "from_pin": "oled1:SDA",
+          "to_pin": "esp:D21",
+          "color": "input"
+        },
+        {
+          "from_pin": "dht1:VCC",
+          "to_pin": "esp:3V3",
+          "color": "power"
+        },
+        {
+          "from_pin": "dht1:DATA",
+          "to_pin": "esp:D15",
+          "color": "input"
+        },
+        {
+          "from_pin": "dht1:GND",
+          "to_pin": "esp:GND2",
+          "color": "ground"
+        }
+      ],
+      "code": "void setup() {\n  Serial.begin(115200);\n  WiFi.begin(\"Wokwi-GUEST\", \"\");\n  Serial.println(\"Menghubungkan WiFi...\");\n}\n\nvoid loop() {\n  int statusWifi = WiFi.status();\n  if (statusWifi == 3) {\n    int suhu = readTempC();\n    oledPrint(WiFi.localIP());\n    Serial.println(\"Data suhu terkirim.\");\n  } else {\n    oledPrint(\"WiFi putus\");\n    Serial.println(\"WiFi putus\");\n  }\n  delay(800);\n}",
+      "hints": [
+        {
+          "line": 3,
+          "meaning": "WiFi.begin menyambungkan ESP32 ke jaringan seperti di Wokwi (SSID Wokwi-GUEST tanpa kata sandi)."
+        },
+        {
+          "line": 8,
+          "meaning": "WiFi.status mengembalikan 3 (WL_CONNECTED) jika saklar WiFi menyala."
+        },
+        {
+          "line": 11,
+          "meaning": "oledPrint(WiFi.localIP()) menampilkan IP 10.10.0.2 dari DHCP simulasi."
+        }
+      ]
+    }
+  ]
+}

@@ -383,13 +383,20 @@ window.MoraCodeEditor = (function () {
       const lines = code.split('\n');
       const { line: curLine, col: curCol, pos } = getCursorMeta();
 
+      const selStart = typeof textarea.selectionStart === 'number' ? textarea.selectionStart : 0;
+      const selEnd = typeof textarea.selectionEnd === 'number' ? textarea.selectionEnd : 0;
+      let selOffset = 0;
       let gutterHtml = '';
       let codeHtml = '';
       for (let i = 0; i < lines.length; i += 1) {
         const lineNo = i + 1;
+        const lineStart = selOffset;
+        const lineEnd = selOffset + lines[i].length;
+        selOffset = lineEnd + 1;
+        const isSel = selEnd > selStart && selStart < lineEnd && selEnd > lineStart;
         const isRun = runningLine === lineNo;
         const isCur = curLine === lineNo;
-        const rowCls = isRun ? 'is-exec-line' : (isCur ? 'is-cur-line' : '');
+        const rowCls = isSel ? 'is-selected' : (isRun ? 'is-exec-line' : (isCur ? 'is-cur-line' : ''));
         gutterHtml += `<span class="gutter-num ${rowCls}">${lineNo}</span>`;
         codeHtml += `<span class="code-hl-line ${rowCls}">${highlightLine(lines[i])}</span>`;
       }
@@ -433,9 +440,9 @@ window.MoraCodeEditor = (function () {
       const lineH = parseFloat(cs.lineHeight) || fontSize * 1.58;
       const charW = fontSize * 0.6;
       const topPx = (line * lineH) - textarea.scrollTop + 14;
-      const leftPx = Math.min(Math.max(8, (col - 1) * charW - textarea.scrollLeft + 10), Math.max(8, textarea.clientWidth - 270));
-      const maxTop = Math.max(10, textarea.clientHeight - 196);
-      const finalTop = topPx > maxTop ? Math.max(8, topPx - lineH - 192) : Math.max(24, topPx);
+      const leftPx = Math.min(Math.max(8, (col - 1) * charW - textarea.scrollLeft + 10), Math.max(8, textarea.clientWidth - 452));
+      const maxTop = Math.max(10, textarea.clientHeight - 372);
+      const finalTop = topPx > maxTop ? Math.max(8, topPx - lineH - 368) : Math.max(24, topPx);
       popupEl.style.top = `${Math.round(finalTop)}px`;
       popupEl.style.left = `${Math.round(leftPx)}px`;
     }
@@ -602,6 +609,9 @@ window.MoraCodeEditor = (function () {
     });
 
     textarea.addEventListener('scroll', syncScroll);
+    textarea.addEventListener('select', () => {
+      renderHighlightAndGutter();
+    });
     textarea.addEventListener('click', () => {
       closePopup();
       renderHighlightAndGutter();

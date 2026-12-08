@@ -10,6 +10,10 @@
     .filter(([key]) => key.includes('{_}'))
     .map(([key, value]) => [new RegExp('^' + key.split('{_}').map(escaped).join('(.+?)') + '$'), value, key])
     .sort((a,b) => b[0].source.length - a[0].source.length);
+  const FLAGS = {
+    en: '<svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><rect width="18" height="12" fill="#012169"/><path d="M0 0l18 12M18 0L0 12" stroke="#fff" stroke-width="2.4"/><path d="M0 0l18 12M18 0L0 12" stroke="#C8102E" stroke-width="0.8"/><path d="M9 0v12M0 6h18" stroke="#fff" stroke-width="4"/><path d="M9 0v12M0 6h18" stroke="#C8102E" stroke-width="2.4"/></svg>',
+    id: '<svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><rect width="18" height="6" fill="#E70011"/><rect y="6" width="18" height="6" fill="#fff"/></svg>'
+  };
   let locale = 'en';
   try { if (localStorage.getItem('learningiot-language') === 'id') locale = 'id'; } catch {}
 
@@ -87,7 +91,7 @@
     document.title = englishActive ? 'LearningIOT | Learn IoT and simulate circuits' : 'LearningIOT | Belajar IoT dan simulasi rangkaian';
     meta.content = englishActive ? 'Learn IoT with visual lessons and interactive ESP32 and Arduino circuits. No hardware required.'
       : 'Pelajari IoT lewat panduan visual dan rangkaian interaktif ESP32 dan Arduino, tanpa perangkat fisik.';
-    button.textContent = locale.toUpperCase();
+    button.innerHTML = '<span class="flag">' + FLAGS[locale] + '</span>';
     button.title = englishActive ? 'Switch to Bahasa Indonesia' : 'Ganti ke bahasa Inggris';
     button.setAttribute('aria-label', button.title);
     localize(document.body);

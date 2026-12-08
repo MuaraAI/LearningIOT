@@ -1,9 +1,11 @@
-# Community projects
+# Galeri komunitas
 
-Connect a Neon database to LearningIOT through the Vercel Marketplace. Set `DATABASE_URL` for each environment where the community gallery should run.
+Galeri menggunakan tabel PostgreSQL `learningiot_projects` dan `learningiot_publish_quota` dari versi sebelumnya. Pertahankan `DATABASE_URL` yang sama agar proyek publik tetap tersedia. Materi, simulator, dan draf browser tetap berjalan tanpa koneksi database.
 
-Apply the schema before deploying to a new database: `node --env-file=.env.local scripts/migrate-community.mjs`. Run `node --env-file=.env.local --test tests/community.test.mjs` to check publishing and pagination without leaving test records behind.
+Untuk database baru, isi `DATABASE_URL` di `.env.local` atau environment shell. `DATABASE_URL_UNPOOLED`, jika ada, hanya digunakan untuk migrasi.
 
-The gallery fetches 12 summaries at a time and loads the full circuit only when a visitor opens it. The public API creates snapshots but never edits or deletes them. A username is a display name, not an account. Private drafts stay in the browser.
+```sh
+cargo run --locked -- migrate-community
+```
 
-Publishing is limited to five snapshots per IP per UTC day and 40 for the whole gallery. IPs are not stored; the quota uses a daily keyed hash. The gallery can be unavailable independently without blocking lessons or the simulator.
+Galeri membaca 12 ringkasan per halaman dan mengambil rangkaian lengkap saat dibuka. API publik hanya membuat snapshot, tanpa edit atau hapus. Nama penerbit adalah nama tampilan, bukan akun. Publikasi dibatasi lima snapshot per IP dan 40 untuk seluruh galeri per hari UTC. Kuota menyimpan hash harian, bukan IP mentah.

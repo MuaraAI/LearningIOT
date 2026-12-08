@@ -12,3 +12,5 @@ Seluruh komponen pada BelajarIOT menampilkan visual studio seragam (`components-
 - **Sensor Suhu & Kelembapan DHT22**: Ilustrasi Studio (`components-ai/dht22.svg`) + Foto Asli (`components/dht22.svg`): https://commons.wikimedia.org/wiki/File:AM2302_(DHT22)_digital_temperature_and_humidity_sensor_module.jpg (CC BY-SA 4.0)
 - **Kabel Jumper**: Recreate Studio Gemini (`components-ai/jumper.svg`) + Foto Asli (`components/jumper.svg`): https://commons.wikimedia.org/wiki/File:Jumper_wire.jpg (CC BY-SA 3.0)
 - **Piezo Buzzer**: Ilustrasi Studio (`components-ai/buzzer.svg`) + Foto Asli (`components/buzzer.svg`): https://commons.wikimedia.org/wiki/File:Electronic_component_piezo.jpg (CC BY-SA 3.0)
+
+- **LED & Resistor (gaya lukis Wokwi)**: Diadaptasi dari `wokwi-elements` oleh Uri Shaked (MIT License): https://github.com/wokwi/wokwi-elements — geometri pin disesuaikan ke kanvas BelajarIOT.

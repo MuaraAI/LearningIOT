@@ -1,0 +1,31 @@
+[package]
+name = "learningiot"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+default-run = "learningiot"
+
+[dependencies]
+laravel-rust = { version = "=0.2.0", default-features = false }
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["fs", "trace"] }
+vercel_runtime = { version = "2.4", features = ["axum"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_urlencoded = "0.7"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls-ring-webpki", "postgres", "json"] }
+regex = "1"
+hmac = "0.12"
+sha2 = "0.10"
+dotenvy = "0.15"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+[[bin]]
+name = "backend"
+path = "api/backend.rs"
+
+[profile.release]
+strip = true

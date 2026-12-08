@@ -44,11 +44,14 @@ window.BelajarWorkbench = (function () {
   let servoAngle = 0;
   let oledText = 'Siap';
   let pirMotion = false;
+  let wifiUp = true;
+  let wifiSsid = 'Wokwi-GUEST';
   let soundEnabled = true;
   let audioCtx = null;
   let activeOsc = null;
   let activeGain = null;
   let currentMa = 0;
+  let powerCut = true;
   let isRunning = false;
   let playbackTimer = null;
   let partCounter = 10;
@@ -379,18 +382,21 @@ window.BelajarWorkbench = (function () {
     }
     const combo = `${w.from_pin} ${w.to_pin}`.toUpperCase();
     if (combo.includes('GND') || combo.includes(':C') || combo.includes(':-') || combo.includes(':BN') || combo.includes(':TN')) {
-      return '#94A3B8';
+      return '#64748B';
     }
     if (combo.includes('3V3') || combo.includes('5V') || combo.includes('VCC') || combo.includes(':TP') || combo.includes(':BP')) {
-      return '#EF4444';
+      return '#DC2626';
     }
     if (combo.includes('TRIG') || combo.includes('ECHO') || combo.includes('DATA') || combo.includes('BTN') || combo.includes('SIG')) {
-      return '#2DD4BF';
+      return '#0D9488';
     }
-    return '#F59E0B';
+    return '#EA7717';
   }
 
   function isWireEnergized(w, energizedPins) {
+    if (powerCut) {
+      return false;
+    }
     if (energizedPins && (energizedPins.has(w.from_pin) || energizedPins.has(w.to_pin))) {
       return true;
     }
@@ -661,7 +667,31 @@ window.BelajarWorkbench = (function () {
       }
     }
 
-    return bestPts.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x} ${pt.y}`).join(' ');
+    return roundedPath(bestPts);
+  }
+
+  // Rounded corners keep parallel wires easy to trace on a dense breadboard.
+  function roundedPath(pts, radius = 9) {
+    if (pts.length < 2) {
+      return '';
+    }
+    let d = `M ${pts[0].x} ${pts[0].y}`;
+    for (let i = 1; i < pts.length - 1; i += 1) {
+      const p = pts[i];
+      const prev = pts[i - 1];
+      const next = pts[i + 1];
+      const d1 = Math.hypot(p.x - prev.x, p.y - prev.y);
+      const d2 = Math.hypot(next.x - p.x, next.y - p.y);
+      if (d1 === 0 || d2 === 0) {
+        continue;
+      }
+      const r = Math.min(radius, d1 / 2, d2 / 2);
+      const inPt = { x: p.x - ((p.x - prev.x) / d1) * r, y: p.y - ((p.y - prev.y) / d1) * r };
+      const outPt = { x: p.x + ((next.x - p.x) / d2) * r, y: p.y + ((next.y - p.y) / d2) * r };
+      d += ` L ${inPt.x} ${inPt.y} Q ${p.x} ${p.y} ${outPt.x} ${outPt.y}`;
+    }
+    const last = pts[pts.length - 1];
+    return `${d} L ${last.x} ${last.y}`;
   }
 
   function updateDiagramJson() {
@@ -692,12 +722,15 @@ window.BelajarWorkbench = (function () {
     const hasPot = parts.some((p) => p.kind === 'pot');
     const hasPir = parts.some((p) => p.kind === 'pir');
     const hasLdr = parts.some((p) => p.kind === 'ldr');
+    const code = document.getElementById('code-editor').value;
+    const hasWifi = /\bWiFi\s*\./.test(code);
 
     document.getElementById('ctrl-distance-wrap').hidden = !hasDist;
     document.getElementById('ctrl-temp-wrap').hidden = !hasTemp;
     document.getElementById('ctrl-pot-wrap').hidden = !hasPot;
     document.getElementById('ctrl-pir-wrap').hidden = !hasPir;
     document.getElementById('ctrl-ldr-wrap').hidden = !hasLdr;
+    document.getElementById('ctrl-wifi-wrap').hidden = !hasWifi;
 
     const delBtn = document.getElementById('btn-delete-selected');
     const autoBtn = document.getElementById('btn-auto-wire');
@@ -750,7 +783,7 @@ window.BelajarWorkbench = (function () {
     } else {
       selInfo.textContent = '';
       if (hudGuide) {
-        hudGuide.textContent = 'Klik pin kuning untuk pasang kabel · Seret papan atau tekan R untuk putar';
+        hudGuide.textContent = 'Klik pin di papan untuk memasang kabel · Seret papan atau tekan R untuk memutar';
       }
     }
   }
@@ -843,6 +876,10 @@ window.BelajarWorkbench = (function () {
   }
 
   function renderCanvas() {
+    // Rebuilds are safe mid-gesture: drag/pan state lives in closure vars,
+    // and the canvas stays fully movable while the simulation ticks.
+    const focusedPin = document.activeElement && document.activeElement.dataset
+      ? document.activeElement.dataset.pinId : null;
     const host = document.getElementById('circuit-canvas');
     const pinMap = allPinCoords();
     const { contacts, pluggedHoles } = getBreadboardContacts();
@@ -891,10 +928,10 @@ window.BelajarWorkbench = (function () {
       return `
         <g class="wire-group" data-wire-idx="${idx}" role="button" tabindex="0" aria-label="Kabel ${w.from_pin} ke ${w.to_pin}">
           <path d="${pathD}" fill="none" stroke="transparent" stroke-width="14" stroke-linejoin="round"/>
-          <path d="${pathD}" fill="none" stroke="#0F0E0D" stroke-width="${selected ? 7 : 6}" stroke-linejoin="round" stroke-linecap="round"/>
-          <path d="${pathD}" fill="none" stroke="${stroke}" stroke-width="${selected ? 4 : 3.2}" stroke-linejoin="round" stroke-linecap="round" class="${energized ? 'flow-path' : ''}"/>
-          <circle cx="${a.x}" cy="${a.y}" r="3.4" fill="${stroke}" stroke="#0F0E0D" stroke-width="1"/>
-          <circle cx="${b.x}" cy="${b.y}" r="3.4" fill="${stroke}" stroke="#0F0E0D" stroke-width="1"/>
+          <path d="${pathD}" fill="none" stroke="${selected ? "#FFFFFF" : "none"}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="${pathD}" fill="none" stroke="${stroke}" stroke-width="${selected ? 5 : 4.5}" stroke-linejoin="round" stroke-linecap="round" class="${energized ? 'flow-path' : ''}"/>
+          <circle cx="${a.x}" cy="${a.y}" r="3.2" fill="${stroke}" stroke="var(--canvas-bg)" stroke-width="1.4"/>
+          <circle cx="${b.x}" cy="${b.y}" r="3.2" fill="${stroke}" stroke="var(--canvas-bg)" stroke-width="1.4"/>
         </g>
       `;
     }).join('');
@@ -929,7 +966,7 @@ window.BelajarWorkbench = (function () {
         <g id="wires-layer">${wireNodes}${previewWire}</g>
         <g id="parts-layer">${partsSvg}</g>
         <g id="pin-tooltip" class="pin-tooltip" hidden pointer-events="none">
-          <rect id="pin-tooltip-bg" x="0" y="0" width="90" height="24" rx="3" fill="#FFFFFF" stroke="#2F6B3F" stroke-width="1.6"/>
+          <rect id="pin-tooltip-bg" x="0" y="0" width="90" height="24" rx="3" fill="#FFFFFF" stroke="var(--ink)" stroke-width="1.6"/>
           <text id="pin-tooltip-text" x="8" y="16" fill="#181614" font-family="Consolas, monospace" font-size="12" font-weight="700"></text>
         </g>
       </svg>
@@ -938,7 +975,18 @@ window.BelajarWorkbench = (function () {
       window.scrollTo(0, savedScrollY);
     }
 
+    if (pendingFit) {
+      pendingFit = false;
+      if (window.matchMedia('(max-width: 760px)').matches) {
+        fitCircuitToScreen();
+        return;
+      }
+    }
     attachSvgEvents();
+    if (focusedPin) {
+      const next = host.querySelector(`[data-pin-id="${focusedPin}"]`);
+      if (next) { next.focus({ preventScroll: true }); }
+    }
     updateDiagramJson();
     syncContextualControls();
     updateLineNumbers();
@@ -1154,18 +1202,33 @@ window.BelajarWorkbench = (function () {
       });
     });
 
+    // Hover follows the strip, not the hole: crossing adjacent holes on one
+    // net must not churn classes, or the highlight strobes under the cursor.
+    let hoverNet = null;
+    let hoverPin = null;
     svg.addEventListener('pointerover', (ev) => {
       const hole = ev.target.closest('.bb-hole');
       if (!hole) {
         return;
       }
-      const net = hole.dataset.bbNet;
-      if (net) {
-        svg.querySelectorAll(`.bb-hole[data-bb-net="${CSS.escape(net)}"]`).forEach((el) => {
-          el.classList.add('is-net-hover');
-        });
+      const pinId = hole.dataset.pinId;
+      if (pinId === hoverPin) {
+        return;
       }
-      showPinTooltip(svg, hole.dataset.pinId, hole);
+      hoverPin = pinId;
+      const net = hole.dataset.bbNet;
+      if (net !== hoverNet) {
+        svg.querySelectorAll('.bb-hole.is-net-hover').forEach((el) => {
+          el.classList.remove('is-net-hover');
+        });
+        if (net) {
+          svg.querySelectorAll(`.bb-hole[data-bb-net="${CSS.escape(net)}"]`).forEach((el) => {
+            el.classList.add('is-net-hover');
+          });
+        }
+        hoverNet = net || null;
+      }
+      showPinTooltip(svg, pinId, hole);
     });
 
     svg.addEventListener('pointerout', (ev) => {
@@ -1173,6 +1236,18 @@ window.BelajarWorkbench = (function () {
       if (!hole) {
         return;
       }
+      const next = ev.relatedTarget && ev.relatedTarget.closest
+        ? ev.relatedTarget.closest('.bb-hole') : null;
+      if (next && next.dataset.pinId === hole.dataset.pinId) {
+        return;
+      }
+      if (next && next.dataset.bbNet && next.dataset.bbNet === hole.dataset.bbNet) {
+        hoverPin = next.dataset.pinId;
+        showPinTooltip(svg, hoverPin, next);
+        return;
+      }
+      hoverPin = null;
+      hoverNet = null;
       svg.querySelectorAll('.bb-hole.is-net-hover').forEach((el) => {
         el.classList.remove('is-net-hover');
       });
@@ -1346,6 +1421,73 @@ window.BelajarWorkbench = (function () {
     renderCanvas();
   }
 
+  let pendingFit = false;
+
+  // Small screens get a camera fitted to the actual circuit bbox, so the
+  // board never sits tiny inside a landscape void.
+  function fitCircuitToScreen() {
+    const svg = document.getElementById('wokwi-svg');
+    const host = document.getElementById('circuit-canvas');
+    if (!svg || !host) {
+      return false;
+    }
+    const frame = host.getBoundingClientRect();
+    if (frame.width < 10 || frame.height < 10) {
+      return false;
+    }
+    const nodes = svg.querySelectorAll('[data-board-node], .part-node');
+    if (!nodes.length) {
+      return false;
+    }
+    const view = svg.getBoundingClientRect();
+    if (view.width < 10 || view.height < 10) {
+      return false;
+    }
+    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+    nodes.forEach((node) => {
+      const r = node.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) {
+        return;
+      }
+      if (r.left < left) {
+        left = r.left;
+      }
+      if (r.top < top) {
+        top = r.top;
+      }
+      if (r.right > right) {
+        right = r.right;
+      }
+      if (r.bottom > bottom) {
+        bottom = r.bottom;
+      }
+    });
+    if (!(right > left && bottom > top)) {
+      return false;
+    }
+    const toWorldX = (px) => cam.x + ((px - view.left) / view.width) * cam.w;
+    const toWorldY = (py) => cam.y + ((py - view.top) / view.height) * cam.h;
+    const pad = 36;
+    const contentW = toWorldX(right) - toWorldX(left);
+    const contentH = toWorldY(bottom) - toWorldY(top);
+    const aspect = frame.height / frame.width;
+    let width = contentW + pad * 2;
+    let height = width * aspect;
+    if (height < contentH + pad * 2) {
+      height = contentH + pad * 2;
+      width = height / aspect;
+    }
+    zoomLevel = Math.max(0.65, Math.min(1.85, (VIEW_W / width)));
+    width = VIEW_W / zoomLevel;
+    height = width * aspect;
+    cam.w = Math.round(width);
+    cam.h = Math.round(height);
+    cam.x = Math.round(toWorldX((left + right) / 2) - width / 2);
+    cam.y = Math.round(toWorldY((top + bottom) / 2) - height / 2);
+    renderCanvas();
+    return true;
+  }
+
   function addComponent(kind, color, dropX, dropY) {
     partCounter += 1;
     const foundSpec = window.WokwiParts.KIT_CATALOG.find(
@@ -1396,6 +1538,9 @@ window.BelajarWorkbench = (function () {
       addBtn.setAttribute('aria-expanded', 'false');
     }
     renderCanvas();
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      fitCircuitToScreen();
+    }
   }
 
   function nextFreeGpio() {
@@ -1554,7 +1699,7 @@ window.BelajarWorkbench = (function () {
 
   function clearSerial() {
     const out = document.getElementById('serial-output');
-    out.innerHTML = '<p class="serial-empty">Belum ada pesan. Tekan Jalankan untuk melihat keluaran Serial Monitor dari Mora.</p>';
+    out.innerHTML = '<p class="serial-empty">Belum ada pesan. Tekan Jalankan untuk melihat keluaran Serial Monitor.</p>';
   }
 
   function renderHints(activeLine) {
@@ -1646,6 +1791,11 @@ window.BelajarWorkbench = (function () {
       to_pin: remapBb(w.to_pin)
     }));
     buttonPressed = {};
+    wifiUp = true;
+    wifiSsid = 'Wokwi-GUEST';
+    if (window.__syncWifiUi) {
+      window.__syncWifiUi();
+    }
     selectedPartId = null;
     selectedWireIdx = -1;
     wiringFrom = null;
@@ -1666,6 +1816,9 @@ window.BelajarWorkbench = (function () {
     resetHistory();
     renderHints(0);
     renderCanvas();
+    if (window.matchMedia('(max-width: 760px)').matches && !fitCircuitToScreen()) {
+      pendingFit = true;
+    }
   }
 
   function getSnapshot() {
@@ -1722,7 +1875,7 @@ window.BelajarWorkbench = (function () {
     document.getElementById('code-editor').value = activeProject.code;
     document.getElementById('sim-error-box').hidden = true;
     document.getElementById('sim-warning-box').hidden = true;
-    document.getElementById('step-explainer-text').textContent = 'Siap dijalankan di Mora.';
+    document.getElementById('step-explainer-text').textContent = 'Simulasi siap dijalankan.';
 
     clearSerial();
     resetHistory();
@@ -1761,10 +1914,12 @@ window.BelajarWorkbench = (function () {
       humidity_pct: Number(document.getElementById('slider-humidity').value),
       pot_value: Number(document.getElementById('slider-pot').value),
       pir_motion: pirMotion,
+      wifi_connected: wifiUp,
+      wifi_ssid: wifiSsid,
       light_pct: Number(document.getElementById('slider-ldr').value)
     };
 
-    document.getElementById('step-explainer-text').textContent = 'Menghitung rangkaian dan kode di mesin Mora...';
+    document.getElementById('step-explainer-text').textContent = 'Menjalankan simulasi rangkaian...';
 
     try {
       const resp = await fetch('/api/simulate', {
@@ -1788,6 +1943,7 @@ window.BelajarWorkbench = (function () {
 
       clearSerial();
       isRunning = true;
+      powerCut = false;
       document.getElementById('btn-run-sim').disabled = true;
       document.getElementById('btn-stop-sim').disabled = false;
 
@@ -1795,9 +1951,15 @@ window.BelajarWorkbench = (function () {
       function playStep() {
         if (!isRunning || idx >= data.steps.length) {
           stopPlayback();
-          document.getElementById('step-explainer-text').textContent =
-            `Siklus selesai (${data.steps.length} langkah dihitung oleh ${data.engine}, arus akhir ${currentMa} mA).`;
+          activePins = {};
+          litLeds = [];
+          activeBuzzers = [];
+          activeRelays = [];
+          currentMa = 0;
+          powerCut = true;
           renderCanvas();
+          document.getElementById('step-explainer-text').textContent =
+            `Siklus selesai (${data.steps.length} langkah dihitung oleh ${data.engine}). Arus dimatikan (0 mA).`;
           return;
         }
         const st = data.steps[idx];
@@ -1832,7 +1994,7 @@ window.BelajarWorkbench = (function () {
       }
       playStep();
     } catch (err) {
-      errBox.textContent = `Gagal terhubung ke server Mora: ${err.message}.`;
+      errBox.textContent = `Gagal menjalankan simulasi: ${err.message}.`;
       errBox.hidden = false;
     }
   }
@@ -1888,6 +2050,9 @@ window.BelajarWorkbench = (function () {
       activePins = {};
       litLeds = [];
       activeBuzzers = [];
+      activeRelays = [];
+      currentMa = 0;
+      powerCut = true;
       document.getElementById('step-explainer-text').textContent = 'Simulasi dihentikan.';
       renderCanvas();
     });
@@ -2077,6 +2242,35 @@ window.BelajarWorkbench = (function () {
         pirBtn.setAttribute('aria-pressed', String(pirMotion));
         pirBtn.textContent = pirMotion ? 'Sensor PIR: Ada Gerakan (HIGH)' : 'Sensor PIR: Diam (LOW)';
         renderCanvas();
+      });
+    }
+
+    const wifiBtn = document.getElementById('btn-toggle-wifi');
+    const wifiSsidSel = document.getElementById('wifi-ssid');
+    window.__syncWifiUi = () => {
+      if (wifiBtn) {
+        wifiBtn.setAttribute('aria-pressed', String(wifiUp));
+        wifiBtn.textContent = wifiUp ? 'WiFi: Terhubung (10.10.0.2)' : 'WiFi: Mati';
+      }
+      if (wifiSsidSel) {
+        wifiSsidSel.value = wifiSsid;
+      }
+    };
+    function syncWifiUi() {
+      if (window.__syncWifiUi) {
+        window.__syncWifiUi();
+      }
+    }
+    if (wifiBtn) {
+      wifiBtn.addEventListener('click', () => {
+        wifiUp = !wifiUp;
+        syncWifiUi();
+        renderCanvas();
+      });
+    }
+    if (wifiSsidSel) {
+      wifiSsidSel.addEventListener('change', (ev) => {
+        wifiSsid = ev.target.value;
       });
     }
 
@@ -2365,5 +2559,13 @@ window.BelajarWorkbench = (function () {
     }
   }
 
-  return { init, selectProject, setBoard, loadSavedProject, getSnapshot, stopPlayback };
+  function syncView() {
+    if (!window.matchMedia('(max-width: 760px)').matches) {
+      return;
+    }
+    if (!fitCircuitToScreen()) {
+      pendingFit = true;
+    }
+  }
+  return { init, selectProject, setBoard, loadSavedProject, getSnapshot, stopPlayback, syncView };
 })();
